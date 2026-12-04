@@ -3,12 +3,12 @@ name = "qf_api"
 version = "0.1.11"
 edition = "2024"
 description = "A small Rust library to interact with Warframe Market APIs"
-repository = "https://github.com/KibbeWater/wf-market"
+repository = "https://github.com/Kenya-DK/quantframe-api"
 license = "GPL-3.0-only"
-homepage = "https://github.com/KibbeWater/wf-market"
+homepage = "https://quantframe.app"
 readme = "README.md"
-authors = ["KibbeWater <35224538+KibbeWater@users.noreply.github.com>"]
-keywords = ["warframe", "market"]
+authors = ["Kenya-DK <35224538+Kenya-DK@users.noreply.github.com>"]
+keywords = ["quantframe", "api"]
 
 [dependencies]
 utils = { path = "../utils" }
