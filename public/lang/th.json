@@ -15,6 +15,16 @@
   ],
   "common": {
     "not_found": "ไม่พบ",
+    "date_range": {
+      "label": "ช่วงวันที่",
+      "options": {
+        "7": "7 วันที่ผ่านมา",
+        "30": "30 วันที่ผ่านมา",
+        "90": "90 วันที่ผ่านมา",
+        "365": "365 วันที่ผ่านมา",
+        "all": "ตลอดเวลา"
+      }
+    },
     "buttons": {
       "save": {
         "label": "บันทึก"
@@ -27,6 +37,12 @@
       }
     },
     "notifications": {
+      "app_error": {
+        "error": {
+          "title": "ข้อผิดพลาดของแอปพลิเคชัน",
+          "message": "{{message}}."
+        }
+      },
       "copy_to_clipboard": {
         "title": "คัดลอกไปยังคลิปบอร์ดแล้ว",
         "message": "{{message}} ถูกคัดลอกไปยังคลิปบอร์ดแล้ว"
@@ -169,6 +185,54 @@
         "success": {
           "title": "ขายหุ้นสำเร็จ",
           "message": "รายการสต็อก {{name}} ขายสำเร็จแล้ว"
+        }
+      },
+      "import_syndicate_items": {
+        "error": {
+          "title": "ข้อผิดพลาดในการนำเข้ารายการซินดิเคท",
+          "message": "เกิดข้อผิดพลาดขณะพยายามนำเข้ารายการซินดิเคท"
+        },
+        "success": {
+          "title": "นำเข้ารายการซินดิเคทสำเร็จ",
+          "message": "นำเข้ารายการซินดิเคท {{count}} สำเร็จแล้ว"
+        }
+      },
+      "update_syndicate_item": {
+        "error": {
+          "title": "อัปเดตข้อผิดพลาดรายการซินดิเคท",
+          "title_multiple": "อัปเดตข้อผิดพลาดรายการซินดิเคท",
+          "message": "เกิดข้อผิดพลาดขณะพยายามอัปเดตรายการซินดิเคท",
+          "message_multiple": "เกิดข้อผิดพลาดขณะพยายามอัปเดตรายการซินดิเคทหลายรายการ"
+        },
+        "success": {
+          "title": "อัปเดตความสำเร็จของรายการซินดิเคท",
+          "title_multiple": "อัปเดตความสำเร็จของรายการซินดิเคท",
+          "message": "รายการซินดิเคท {{name}} ได้รับการอัปเดตเรียบร้อยแล้ว",
+          "message_multiple": "อัปเดตรายการซินดิเคท {{count}} สำเร็จแล้ว"
+        }
+      },
+      "delete_syndicate_item": {
+        "error": {
+          "title": "ลบข้อผิดพลาดรายการซินดิเคท",
+          "title_multiple": "ลบข้อผิดพลาดรายการซินดิเคท",
+          "message": "เกิดข้อผิดพลาดขณะพยายามลบรายการซินดิเคท",
+          "message_multiple": "เกิดข้อผิดพลาดขณะพยายามลบรายการซินดิเคทหลายรายการ"
+        },
+        "success": {
+          "title": "ลบรายการซินดิเคทสำเร็จ",
+          "title_multiple": "ลบรายการซินดิเคทสำเร็จ",
+          "message": "ลบรายการซินดิเคต {{name}} สำเร็จแล้ว",
+          "message_multiple": "ลบรายการซินดิเคท {{count}} สำเร็จแล้ว"
+        }
+      },
+      "sell_syndicate_item": {
+        "error": {
+          "title": "ข้อผิดพลาดในการขายสินค้าซินดิเคท",
+          "message": "เกิดข้อผิดพลาดขณะพยายามขายสินค้าซินดิเคท"
+        },
+        "success": {
+          "title": "ขายสินค้าซินดิเคทสำเร็จ",
+          "message": "ขายรายการซินดิเคท {{name}} สำเร็จแล้ว"
         }
       },
       "create_wish_list": {
@@ -585,6 +649,8 @@
       "order_limit": "ขีดจำกัดการสั่งซื้อ",
       "overpriced": "เกินราคา",
       "underpriced": "ราคาถูกเกินไป",
+      "max_price_drop": "ลดราคาสูงสุด",
+      "insufficient_standing": "การยืนไม่เพียงพอ",
       "details": {
         "pending": "กำลังรอการประมวลผล",
         "live": "ถ่ายทอดสดบน Warframe Market",
@@ -595,7 +661,9 @@
         "sma_limit": "ถูกจำกัดโดย SMA",
         "order_limit": "ถูกจำกัดด้วยขีดจำกัดการสั่งซื้อ",
         "overpriced": "มีราคาแพงเกินไป",
-        "underpriced": "มีราคาต่ำกว่าความเป็นจริง"
+        "underpriced": "มีราคาต่ำกว่าความเป็นจริง",
+        "max_price_drop": "มีการลดราคาสูงสุด",
+        "insufficient_standing": "สถานะไม่เพียงพอที่จะซื้อรายการนี้"
       }
     },
     "stock_mode": {
@@ -606,7 +674,8 @@
     "trade_mode": {
       "buy": "ซื้อ",
       "sell": "ขาย",
-      "wishlist": "สิ่งที่ปรารถนา"
+      "wishlist": "สิ่งที่ปรารถนา",
+      "syndicate": "ซินดิเคท"
     },
     "user_status": {
       "online": "ออนไลน์",
@@ -619,6 +688,10 @@
       "warning": "คำเตือน",
       "error": "ข้อผิดพลาด",
       "success": "ความสำเร็จ"
+    },
+    "cooldown": {
+      "order_same_price": "คูลดาวน์ราคาเดียวกัน",
+      "order_price_change": "คูลดาวน์การเปลี่ยนแปลงราคา"
     }
   },
   "context": {
@@ -1120,6 +1193,12 @@
         "buttons": {
           "add": {
             "tooltip": "เพิ่มการดีบักรายการรายการสด"
+          },
+          "edit": {
+            "tooltip": "อัปเดตการดีบักรายการรายการสด"
+          },
+          "cancel": {
+            "tooltip": "ยกเลิกการแก้ไข"
           }
         }
       },
@@ -1225,12 +1304,14 @@
           "email": {
             "label": "อีเมล",
             "placeholder": "อีเมล",
-            "error": "อีเมลไม่ถูกต้อง"
+            "error": "อีเมลไม่ถูกต้อง",
+            "required": "จำเป็นต้องระบุอีเมล"
           },
           "password": {
             "label": "รหัสผ่าน",
             "placeholder": "รหัสผ่าน",
-            "error": "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร"
+            "error": "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร",
+            "required": "ต้องใช้รหัสผ่าน"
           }
         },
         "buttons": {
@@ -1294,7 +1375,8 @@
                   "description": {
                     "all": "จะผ่านไปได้หมด.",
                     "riven": "จะผ่านไปได้เพียงลำธารเท่านั้น",
-                    "item": "จะผ่านแต่รายการเท่านั้น"
+                    "item": "จะผ่านแต่รายการเท่านั้น",
+                    "syndicate": "จะผ่านเฉพาะรายการซินดิเคทเท่านั้น"
                   },
                   "placeholder": "โหมดสต็อก",
                   "error": "โหมดสต็อกไม่ถูกต้อง"
@@ -1387,7 +1469,7 @@
                     "label": "ปริมาณต่อการค้า",
                     "placeholder": "ปริมาณต่อการค้า",
                     "error": "ปริมาณไม่ถูกต้องต่อการซื้อขาย",
-                    "tooltip": "ปริมาณของสินค้าที่จะแลกเปลี่ยนต่อธุรกรรม: โปรดทราบว่าสิ่งนี้ใช้ได้กับบางรายการเท่านั้น เช่น arcanes",
+                    "tooltip": "ปริมาณสินค้าที่จะซื้อขายต่อธุรกรรม",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#quantity-per-trade"
                   },
                   "max_stock_quantity": {
@@ -1397,9 +1479,19 @@
                     "tooltip": "ปริมาณสูงสุดของสินค้าที่ต้องมีในสต็อกก่อนที่จะหยุดการสร้างคำสั่งซื้อ WTB ตั้งค่าเป็น -1 เพื่อปิดใช้งานคุณสมบัตินี้",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-stock-quantity"
                   },
-                  "wts": {
-                    "title": "WTS",
-                    "fields": {}
+                  "max_price_drop": {
+                    "label": "การเพิ่มราคาสูงสุด",
+                    "placeholder": "การเพิ่มราคาสูงสุด",
+                    "error": "การเพิ่มราคาสูงสุดไม่ถูกต้อง",
+                    "tooltip": "แพลทินัมสูงสุดเพิ่มขึ้นตามคำสั่งซื้อ จำกัดราคาซื้อของคุณสามารถเพิ่มได้ในรอบเดียว -1 เพื่อปิดการใช้งาน แทนที่โดยรายการขั้นต่ำด้านล่าง",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "ผู้ซื้อขั้นต่ำข้างต้น",
+                    "placeholder": "ผู้ซื้อขั้นต่ำข้างต้น",
+                    "error": "ผู้ซื้อขั้นต่ำด้านบนไม่ถูกต้อง",
+                    "tooltip": "จำนวนคำสั่งซื้อขั้นต่ำที่สูงกว่าราคาปัจจุบันของคุณเพื่อแทนที่ขีดจำกัดการเพิ่มราคาสูงสุด -1 เพื่อปิดการใช้งาน",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
                   }
                 }
               },
@@ -1419,6 +1511,27 @@
                     "error": "กำไรขั้นต่ำไม่ถูกต้อง",
                     "tooltip": "กำไรขั้นต่ำที่ต้องพิจารณาในการซื้อขาย",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit"
+                  },
+                  "min_profit_percentage": {
+                    "label": "เปอร์เซ็นต์กำไรขั้นต่ำ (%)",
+                    "placeholder": "เปอร์เซ็นต์กำไรขั้นต่ำ",
+                    "error": "เปอร์เซ็นต์กำไรขั้นต่ำไม่ถูกต้อง",
+                    "tooltip": "กำไรขั้นต่ำเป็นเปอร์เซ็นต์ของราคาซื้อ มีการบังคับใช้ทั้งสิ่งนี้และกำไรขั้นต่ำ ตั้งค่าเป็น -1 เพื่อปิดใช้งาน",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit-percentage"
+                  },
+                  "max_price_drop": {
+                    "label": "ลดราคาสูงสุด",
+                    "placeholder": "ลดราคาสูงสุด",
+                    "error": "การลดราคาสูงสุดไม่ถูกต้อง",
+                    "tooltip": "ดรอปแพลทินัมสูงสุดที่จะตามมาโดยอัตโนมัติ -1 เพื่อปิดการใช้งาน เมื่อปิดใช้งาน ราคาจะตามรายการต่ำสุดเสมอ เว้นแต่จะถูกแทนที่โดยรายการขั้นต่ำด้านล่าง",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#max-price-drop"
+                  },
+                  "min_listings_below": {
+                    "label": "รายการขั้นต่ำด้านล่าง",
+                    "placeholder": "รายการขั้นต่ำด้านล่าง",
+                    "error": "รายการขั้นต่ำด้านล่างไม่ถูกต้อง",
+                    "tooltip": "จำนวนรายการขั้นต่ำที่ต่ำกว่าราคาของคุณเพื่อแทนที่ขีดจำกัดการลดราคาสูงสุด -1 เพื่อปิดการใช้งาน ตัวอย่าง: 3 หมายถึงติดตามเฉพาะเมื่อมีผู้ขาย 4+ รายอยู่ต่ำกว่าคุณ",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-listings-below"
                   }
                 }
               },
@@ -1463,6 +1576,75 @@
                   "error": "ช่วงเวลาการอัปเดตไม่ถูกต้อง",
                   "tooltip": "ช่วงเวลาในการอัปเดตการซื้อขายที่มีชีวิตชีวา",
                   "link": "https://quantframe.app/features/live-trading/settings/riven/wts#update-interval"
+                },
+                "use_predict": {
+                  "label": "ใช้การคาดการณ์ราคา",
+                  "tooltip": "ใช้แบบจำลองการคาดการณ์ราคาที่ได้รับความนิยมเพื่อกำหนดราคาขายแทนค่าเฉลี่ยการประมูลสด",
+                  "link": "https://quantframe.app/features/live-trading/settings/riven/wts#use-predict"
+                }
+              }
+            },
+            "syndicate": {
+              "title": "ซินดิเคท 👑",
+              "wts": {
+                "title": "WTS",
+                "add_syndicate_prompt": {
+                  "title": "เพิ่ม/แก้ไขซินดิเคท",
+                  "syndicate_label": "ซินดิเคท",
+                  "syndicate_placeholder": "เลือกซินดิเคท",
+                  "standing_label": "ยืน",
+                  "standing_placeholder": "เข้ามายืน",
+                  "add_syndicate_label": "เพิ่ม/แก้ไขซินดิเคท"
+                },
+                "fields": {
+                  "syndicates": {
+                    "label": "ซินดิเคท",
+                    "placeholder": "ซินดิเคท"
+                  },
+                  "volume_threshold": {
+                    "label": "เกณฑ์ปริมาณ",
+                    "placeholder": "เกณฑ์ปริมาณ",
+                    "error": "เกณฑ์ปริมาณไม่ถูกต้อง",
+                    "tooltip": "เกณฑ์ปริมาณขั้นต่ำที่ต้องพิจารณาในการซื้อขาย",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#volume-threshold"
+                  },
+                  "max_price_drop": {
+                    "label": "การเพิ่มราคาสูงสุด",
+                    "placeholder": "การเพิ่มราคาสูงสุด",
+                    "error": "การเพิ่มราคาสูงสุดไม่ถูกต้อง",
+                    "tooltip": "แพลทินัมสูงสุดเพิ่มขึ้นตามคำสั่งซื้อ จำกัดราคาซื้อของคุณสามารถเพิ่มได้ในรอบเดียว -1 เพื่อปิดการใช้งาน แทนที่โดยรายการขั้นต่ำด้านล่าง",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "ผู้ซื้อขั้นต่ำข้างต้น",
+                    "placeholder": "ผู้ซื้อขั้นต่ำข้างต้น",
+                    "error": "ผู้ซื้อขั้นต่ำด้านบนไม่ถูกต้อง",
+                    "tooltip": "จำนวนคำสั่งซื้อขั้นต่ำที่สูงกว่าราคาปัจจุบันของคุณเพื่อแทนที่ขีดจำกัดการเพิ่มราคาสูงสุด -1 เพื่อปิดการใช้งาน",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
+                  },
+                  "remove_syndicate": {
+                    "label": "ลบซินดิเคท",
+                    "placeholder": "เลือกซินดิเคท"
+                  }
+                },
+                "buttons": {
+                  "clear_tooltip": "ล้างรายการ",
+                  "import_tooltip": "นำเข้ารายการ",
+                  "edit_syndicates_label": "แก้ไขซินดิเคต {{count}}",
+                  "go_back_label": "กลับไป",
+                  "edit_standing_label": "แก้ไขการยืน"
+                },
+                "datatable": {
+                  "columns": {
+                    "name": "ชื่อ",
+                    "standing": "สถานะรวม",
+                    "actions": {
+                      "buttons": {
+                        "ignore_standing_tooltip_enabled": "ละเว้นการยืน",
+                        "ignore_standing_tooltip_disabled": "อย่าละเลยการยืน"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1553,7 +1735,43 @@
                 }
               },
               "buttons": {
-                "export_logs": "บันทึกการส่งออก"
+                "export_logs": "บันทึกการส่งออก",
+                "clean_notifications": "การแจ้งเตือนที่สะอาด"
+              }
+            },
+            "wf_inventory": {
+              "title": "สินค้าคงคลัง WF",
+              "fields": {
+                "source": {
+                  "label": "แหล่งที่มา",
+                  "description": "แหล่งใดที่จะโหลดสินค้าคงคลัง",
+                  "options": {
+                    "none": "ไม่มี",
+                    "profile": "ประวัติโดยย่อ",
+                    "alecaframe": "อลาคาเฟรม",
+                    "file": "ไฟล์"
+                  }
+                },
+                "player_id": {
+                  "label": "รหัสผู้เล่น",
+                  "placeholder": "ID ผู้เล่นบัญชี Warframe",
+                  "tooltip": "ID บัญชี Warframe ของคุณที่ใช้ในการดึงข้อมูลโปรไฟล์จาก api.warframe.com"
+                },
+                "path": {
+                  "label": "เส้นทาง",
+                  "placeholder": "เส้นทางไปยังไฟล์ AlecaFrame LastData.dat",
+                  "tooltip": "เว้นว่างไว้เพื่อใช้เส้นทางไฟล์ข้อมูล AlecaFrame เริ่มต้น"
+                },
+                "file_path": {
+                  "label": "เส้นทางไฟล์",
+                  "placeholder": "เส้นทางไปยังไฟล์สินค้าคงคลัง JSON",
+                  "tooltip": "เส้นทางไปยังไฟล์สินค้าคงคลัง JSON ธรรมดาในรูปแบบ LastData/InventoryJson ไฟล์จะถูกเฝ้าดูและโหลดซ้ำเมื่อมีการเปลี่ยนแปลง"
+                }
+              },
+              "buttons": {
+                "update": "รีเฟรชสินค้าคงคลัง",
+                "update_success": "อัปเดตสินค้าคงคลังแล้ว",
+                "update_error": "อัปเดตสินค้าคงคลังไม่สำเร็จ"
               }
             }
           }
@@ -1691,13 +1909,56 @@
           "edit": {
             "title": "แก้ไข",
             "fields": {
-              "bought": "ซื้อเพื่อ",
-              "minimum_price": "ราคาขั้นต่ำ",
-              "maximum_price": "ราคาสูงสุด",
-              "owned": "ปัจจุบันเป็นเจ้าของ",
-              "quantity": "ปริมาณ",
-              "minimum_sma": "SMA ขั้นต่ำ",
-              "minimum_profit": "กำไรขั้นต่ำ"
+              "bought": {
+                "label": "ซื้อเพื่อ",
+                "placeholder": "ป้อนราคาที่คุณซื้อรายการนี้",
+                "description": "ราคาที่คุณซื้อรายการนี้"
+              },
+              "min_price": {
+                "label": "ราคาขั้นต่ำ",
+                "placeholder": "ป้อนราคาขั้นต่ำที่คุณต้องการขายสินค้าชิ้นนี้",
+                "description": "ราคาขั้นต่ำที่คุณยินดีขายสินค้าชิ้นนี้"
+              },
+              "max_price": {
+                "label": "ราคาสูงสุด",
+                "placeholder": "ป้อนราคาสูงสุดที่คุณยินดีซื้อรายการนี้",
+                "description": "ราคาสูงสุดที่คุณยินดีซื้อรายการนี้"
+              },
+              "owned": {
+                "label": "ปัจจุบันเป็นเจ้าของ",
+                "placeholder": "ป้อนหมายเลขของสินค้าชิ้นนี้ที่คุณเป็นเจ้าของในปัจจุบัน",
+                "description": "จำนวนรายการนี้ที่คุณเป็นเจ้าของในปัจจุบัน"
+              },
+              "quantity": {
+                "label": "ปริมาณ",
+                "placeholder": "ป้อนจำนวนรายการนี้ที่คุณต้องการจัดการ",
+                "description": "จำนวนรายการนี้ที่คุณต้องการจัดการ"
+              },
+              "min_sma": {
+                "label": "SMA ขั้นต่ำ",
+                "placeholder": "ป้อนค่าเฉลี่ยเคลื่อนที่ขั้นต่ำขั้นต่ำเพื่อพิจารณาขายรายการนี้",
+                "description": "ค่าเฉลี่ยเคลื่อนที่ขั้นต่ำที่ต้องพิจารณาในการขายรายการนี้"
+              },
+              "min_profit": {
+                "label": "กำไรขั้นต่ำ",
+                "placeholder": "ป้อนกำไรขั้นต่ำที่คุณต้องการสร้างเมื่อขายสินค้าชิ้นนี้",
+                "description": "กำไรขั้นต่ำที่คุณต้องการสร้างเมื่อขายสินค้าชิ้นนี้"
+              },
+              "syndicate": {
+                "label": "ซินดิเคท",
+                "placeholder": "ป้อนซินดิเคทที่เกี่ยวข้องกับรายการนี้",
+                "description": "องค์กรที่เกี่ยวข้องกับรายการนี้"
+              },
+              "standing_cost": {
+                "label": "ต้นทุนยืน",
+                "placeholder": "ป้อนต้นทุนยืนที่จำเป็นสำหรับรายการนี้",
+                "description": "ต้นทุนยืนที่จำเป็นสำหรับรายการนี้"
+              },
+              "is_bulk": {
+                "label": "เป็นกลุ่ม",
+                "placeholder": "ระบุว่ารายการนี้ได้รับการจัดการเป็นกลุ่มหรือไม่",
+                "description": "ระบุว่ารายการนี้ได้รับการจัดการเป็นกลุ่มหรือไม่"
+              }
             },
             "tooltips": {
               "minimum_price": "ราคาขั้นต่ำที่คุณยินดีขายสินค้าชิ้นนี้ ตั้งค่าเป็น 0 เพื่อปิดใช้งาน",
@@ -2024,10 +2285,11 @@
               "priority": "ลำดับความสำคัญ",
               "buy_quantity": "ซื้อปริมาณ",
               "sell_quantity": "ขายปริมาณ",
-              "operation": "การดำเนินการ",
+              "operations": "การดำเนินงาน",
               "actions": {
                 "title": "การดำเนินการ",
                 "buttons": {
+                  "edit_tooltip": "แก้ไขการดีบักรายการรายการสด",
                   "delete_tooltip": "ลบรายการรายการสดการดีบัก"
                 }
               }
@@ -2108,6 +2370,7 @@
         },
         "riven": {
           "title": "ริเว่น",
+          "predicted_tooltip": "ราคาถูกกำหนดโดยใช้แบบจำลองการคาดการณ์ราคา",
           "datatable": {
             "columns": {
               "attributes": "คุณสมบัติ",
@@ -2117,6 +2380,18 @@
         },
         "wish_list": {
           "title": "สิ่งที่ปรารถนา"
+        },
+        "syndicate": {
+          "title": "ซินดิเคท 👑",
+          "buttons": {
+            "import_items_tooltip": "นำเข้ารายการซินดิเคท"
+          },
+          "datatable": {
+            "columns": {
+              "syndicate_name": "ซินดิเคท",
+              "standing_cost": "ต้นทุนยืน"
+            }
+          }
         }
       }
     },
@@ -2195,6 +2470,17 @@
           "date_range_label": "ช่วงวันที่",
           "date_range_description": "ช่วงวันที่ในการกรองธุรกรรม",
           "date_range_placeholder": "เลือกช่วงวันที่",
+          "view": {
+            "list": "รายการ",
+            "chart": "แผนภูมิ"
+          },
+          "chart": {
+            "revenue": "รายได้",
+            "expenses": "ค่าใช้จ่าย",
+            "amount": "จำนวน",
+            "cumulative_profit": "กำไรสะสม",
+            "no_data": "ไม่พบธุรกรรมสำหรับตัวกรองที่เลือก"
+          },
           "prompts": {
             "update_title": "อัปเดตธุรกรรม"
           },
@@ -2521,6 +2807,8 @@
             "footer_left": "{{rank}}/8 <polarity/>",
             "footer_right": "นาย: {{mastery}}",
             "footer_center": "__คิวเอฟ_0__",
+            "get_price": "ประมาณการราคา",
+            "price_unavailable": "ราคาไม่พร้อมใช้งาน",
             "stock_status": {
               "found": "พบในสินค้าคงคลัง",
               "not_found": "ไม่พบในสินค้าคงคลัง"

@@ -15,6 +15,16 @@
   ],
   "common": {
     "not_found": "見つかりません",
+    "date_range": {
+      "label": "日付範囲",
+      "options": {
+        "7": "過去 7 日間",
+        "30": "過去 30 日間",
+        "90": "過去90日間",
+        "365": "過去 365 日",
+        "all": "ずっと"
+      }
+    },
     "buttons": {
       "save": {
         "label": "保存"
@@ -27,6 +37,12 @@
       }
     },
     "notifications": {
+      "app_error": {
+        "error": {
+          "title": "アプリケーションエラー",
+          "message": "{{message}}。"
+        }
+      },
       "copy_to_clipboard": {
         "title": "クリップボードにコピーされました",
         "message": "{{message}} がクリップボードにコピーされました。"
@@ -169,6 +185,54 @@
         "success": {
           "title": "株の売却成功",
           "message": "在庫品目 {{name}} は正常に販売されました。"
+        }
+      },
+      "import_syndicate_items": {
+        "error": {
+          "title": "シンジケート アイテムのインポート エラー",
+          "message": "シンジケート アイテムをインポートしようとしたときにエラーが発生しました。"
+        },
+        "success": {
+          "title": "シンジケート アイテムのインポートが成功しました",
+          "message": "{{count}} シンジケート アイテムが正常にインポートされました。"
+        }
+      },
+      "update_syndicate_item": {
+        "error": {
+          "title": "シンジケート アイテムの更新エラー",
+          "title_multiple": "シンジケート アイテムの更新エラー",
+          "message": "シンジケート アイテムを更新しようとしたときにエラーが発生しました。",
+          "message_multiple": "複数のシンジケート アイテムを更新しようとしたときにエラーが発生しました。"
+        },
+        "success": {
+          "title": "シンジケート アイテムの更新が成功しました",
+          "title_multiple": "シンジケート アイテムの更新が成功しました",
+          "message": "シンジケート アイテム {{name}} が正常に更新されました。",
+          "message_multiple": "{{count}} シンジケート アイテムが正常に更新されました。"
+        }
+      },
+      "delete_syndicate_item": {
+        "error": {
+          "title": "シンジケート アイテムの削除エラー",
+          "title_multiple": "シンジケート アイテムの削除エラー",
+          "message": "シンジケート アイテムを削除しようとしたときにエラーが発生しました。",
+          "message_multiple": "複数のシンジケート アイテムを削除しようとしたときにエラーが発生しました。"
+        },
+        "success": {
+          "title": "シンジケート アイテムの削除に成功しました",
+          "title_multiple": "シンジケート アイテムの削除に成功しました",
+          "message": "シンジケート アイテム {{name}} が正常に削除されました。",
+          "message_multiple": "{{count}} シンジケート アイテムが正常に削除されました。"
+        }
+      },
+      "sell_syndicate_item": {
+        "error": {
+          "title": "シンジケートアイテム販売エラー",
+          "message": "シンジケート アイテムを販売しようとしたときにエラーが発生しました。"
+        },
+        "success": {
+          "title": "シンジケートアイテムの販売成功",
+          "message": "シンジケート アイテム {{name}} は正常に販売されました。"
         }
       },
       "create_wish_list": {
@@ -585,6 +649,8 @@
       "order_limit": "注文制限",
       "overpriced": "高すぎる",
       "underpriced": "低価格",
+      "max_price_drop": "最大値下がり",
+      "insufficient_standing": "不十分なスタンディング",
       "details": {
         "pending": "処理を待っています",
         "live": "Warframe マーケットでライブ配信",
@@ -595,7 +661,9 @@
         "sma_limit": "SMA によって制限されます",
         "order_limit": "注文制限により制限されます",
         "overpriced": "高すぎる",
-        "underpriced": "割安です"
+        "underpriced": "割安です",
+        "max_price_drop": "最大値下げあり",
+        "insufficient_standing": "この商品を購入するには在庫が不足しています"
       }
     },
     "stock_mode": {
@@ -606,7 +674,8 @@
     "trade_mode": {
       "buy": "買う",
       "sell": "売る",
-      "wishlist": "ウィッシュリスト"
+      "wishlist": "ウィッシュリスト",
+      "syndicate": "シンジケート"
     },
     "user_status": {
       "online": "オンライン",
@@ -619,6 +688,10 @@
       "warning": "警告",
       "error": "エラー",
       "success": "成功"
+    },
+    "cooldown": {
+      "order_same_price": "同価格クールダウン",
+      "order_price_change": "価格変更クールダウン"
     }
   },
   "context": {
@@ -1120,6 +1193,12 @@
         "buttons": {
           "add": {
             "tooltip": "デバッグライブアイテムエントリを追加"
+          },
+          "edit": {
+            "tooltip": "デバッグライブアイテムエントリを更新"
+          },
+          "cancel": {
+            "tooltip": "編集をキャンセルする"
           }
         }
       },
@@ -1225,12 +1304,14 @@
           "email": {
             "label": "電子メール",
             "placeholder": "電子メール",
-            "error": "無効な電子メール"
+            "error": "無効な電子メール",
+            "required": "メールアドレスは必須です"
           },
           "password": {
             "label": "パスワード",
             "placeholder": "パスワード",
-            "error": "パスワードには少なくとも6文字を含める必要があります"
+            "error": "パスワードには少なくとも6文字を含める必要があります",
+            "required": "パスワードが必要です"
           }
         },
         "buttons": {
@@ -1294,7 +1375,8 @@
                   "description": {
                     "all": "すべてを通過します",
                     "riven": "リヴェンのみを通過します",
-                    "item": "アイテムのみを通過します"
+                    "item": "アイテムのみを通過します",
+                    "syndicate": "アイテムのみをシンジケートします"
                   },
                   "placeholder": "ストックモード",
                   "error": "無効なストックモードです"
@@ -1387,7 +1469,7 @@
                     "label": "取引ごとの数量",
                     "placeholder": "取引ごとの数量",
                     "error": "取引ごとの数量が無効です",
-                    "tooltip": "取引ごとに取引する商品の数量: これは秘術などの一部のアイテムにのみ有効であることに注意してください。",
+                    "tooltip": "取引ごとに取引される商品の数量",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#quantity-per-trade"
                   },
                   "max_stock_quantity": {
@@ -1397,9 +1479,19 @@
                     "tooltip": "WTB 注文の作成を停止する前に在庫を持つアイテムの最大数量。この機能を無効にするには、-1 に設定します。",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-stock-quantity"
                   },
-                  "wts": {
-                    "title": "WTS",
-                    "fields": {}
+                  "max_price_drop": {
+                    "label": "最大値上げ",
+                    "placeholder": "最大値上げ",
+                    "error": "最大値上げが無効です",
+                    "tooltip": "買い注文に伴うプラチナの最大増加額。 1 サイクルでの購入価格の上昇幅を制限します。無効にするには -1。以下の最小リストによってオーバーライドされます。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "以上の最小購入者",
+                    "placeholder": "以上の最小購入者",
+                    "error": "上記の最小購入者が無効です",
+                    "tooltip": "最大値上げ制限をオーバーライドするための、現在の価格を上回る買い注文の最小数。無効にするには -1。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
                   }
                 }
               },
@@ -1419,6 +1511,27 @@
                     "error": "最低利益が無効です",
                     "tooltip": "取引で考慮すべき最低利益",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit"
+                  },
+                  "min_profit_percentage": {
+                    "label": "最小利益率 (%)",
+                    "placeholder": "最低利益率",
+                    "error": "最小利益率が無効です",
+                    "tooltip": "購入価格に対する最小利益の割合。これと最低利益の両方が適用されます。無効にするには -1 に設定します。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit-percentage"
+                  },
+                  "max_price_drop": {
+                    "label": "最大値下がり",
+                    "placeholder": "最大値下がり",
+                    "error": "無効な最大値下げ",
+                    "tooltip": "最大プラチナドロップは自動的に追従します。無効にするには -1。無効にすると、以下の最小リストによって上書きされない限り、価格は常に最低リストに従います。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#max-price-drop"
+                  },
+                  "min_listings_below": {
+                    "label": "以下の最小リスト",
+                    "placeholder": "以下の最小リスト",
+                    "error": "以下に無効な最小値リストがあります",
+                    "tooltip": "最大価格下落制限を上書きするための、価格を下回る出品の最小数。無効にするには -1。例: 3 は、4 人以上の販売者が自分より下にいる場合にのみフォローダウンすることを意味します。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-listings-below"
                   }
                 }
               },
@@ -1463,6 +1576,75 @@
                   "error": "無効な更新間隔",
                   "tooltip": "Riven取引を更新する間隔",
                   "link": "https://quantframe.app/features/live-trading/settings/riven/wts#update-interval"
+                },
+                "use_predict": {
+                  "label": "価格予測を使用する",
+                  "tooltip": "Riven 価格予測モデルを使用して、ライブ オークション平均の代わりに出品価格を設定します。",
+                  "link": "https://quantframe.app/features/live-trading/settings/riven/wts#use-predict"
+                }
+              }
+            },
+            "syndicate": {
+              "title": "シンジケート 👑",
+              "wts": {
+                "title": "WTS",
+                "add_syndicate_prompt": {
+                  "title": "シンジケートの追加/編集",
+                  "syndicate_label": "シンジケート",
+                  "syndicate_placeholder": "シンジケートの選択",
+                  "standing_label": "立っている",
+                  "standing_placeholder": "スタンディングで入場",
+                  "add_syndicate_label": "シンジケートの追加/編集"
+                },
+                "fields": {
+                  "syndicates": {
+                    "label": "シンジケート",
+                    "placeholder": "シンジケート"
+                  },
+                  "volume_threshold": {
+                    "label": "音量のしきい値",
+                    "placeholder": "音量のしきい値",
+                    "error": "無効なボリュームしきい値です",
+                    "tooltip": "取引の際に考慮すべき最小取引量のしきい値",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#volume-threshold"
+                  },
+                  "max_price_drop": {
+                    "label": "最大値上げ",
+                    "placeholder": "最大値上げ",
+                    "error": "最大値上げが無効です",
+                    "tooltip": "買い注文に伴うプラチナの最大増加額。 1 サイクルでの購入価格の上昇幅を制限します。無効にするには -1。以下の最小リストによってオーバーライドされます。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "以上の最小購入者",
+                    "placeholder": "以上の最小購入者",
+                    "error": "上記の最小購入者が無効です",
+                    "tooltip": "最大値上げ制限をオーバーライドするための、現在の価格を上回る買い注文の最小数。無効にするには -1。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
+                  },
+                  "remove_syndicate": {
+                    "label": "シンジケートを削除する",
+                    "placeholder": "シンジケートの選択"
+                  }
+                },
+                "buttons": {
+                  "clear_tooltip": "アイテムをクリアする",
+                  "import_tooltip": "アイテムのインポート",
+                  "edit_syndicates_label": "シンジケートの編集 {{count}}",
+                  "go_back_label": "戻る",
+                  "edit_standing_label": "立ち位置を編集する"
+                },
+                "datatable": {
+                  "columns": {
+                    "name": "名前",
+                    "standing": "総順位",
+                    "actions": {
+                      "buttons": {
+                        "ignore_standing_tooltip_enabled": "立っていることを無視する",
+                        "ignore_standing_tooltip_disabled": "立っていることを無視しないでください"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1553,7 +1735,43 @@
                 }
               },
               "buttons": {
-                "export_logs": "ログのエクスポート"
+                "export_logs": "ログのエクスポート",
+                "clean_notifications": "クリーンな通知"
+              }
+            },
+            "wf_inventory": {
+              "title": "WFの在庫",
+              "fields": {
+                "source": {
+                  "label": "ソース",
+                  "description": "どのソースからインベントリをロードするか",
+                  "options": {
+                    "none": "なし",
+                    "profile": "プロフィール",
+                    "alecaframe": "アレカフレーム",
+                    "file": "ファイル"
+                  }
+                },
+                "player_id": {
+                  "label": "プレイヤーID",
+                  "placeholder": "Warframe アカウントのプレイヤー ID",
+                  "tooltip": "api.warframe.com からプロファイルを取得するために使用される Warframe アカウント ID"
+                },
+                "path": {
+                  "label": "パス",
+                  "placeholder": "AlecaFrame lastData.dat ファイルへのパス",
+                  "tooltip": "デフォルトの AlecaFrame データ ファイル パスを使用するには、空のままにしておきます。"
+                },
+                "file_path": {
+                  "label": "ファイルパス",
+                  "placeholder": "JSON インベントリ ファイルへのパス",
+                  "tooltip": "lastData/InventoryJson 形式のプレーン JSON インベントリ ファイルへのパス。ファイルは監視され、変更されるとリロードされます。"
+                }
+              },
+              "buttons": {
+                "update": "インベントリを更新",
+                "update_success": "在庫が更新されました",
+                "update_error": "在庫の更新に失敗しました"
               }
             }
           }
@@ -1691,13 +1909,56 @@
           "edit": {
             "title": "編集",
             "fields": {
-              "bought": "購入目的",
-              "minimum_price": "最低価格",
-              "maximum_price": "最高価格",
-              "owned": "現在所有している",
-              "quantity": "量",
-              "minimum_sma": "最小SMA",
-              "minimum_profit": "最低利益"
+              "bought": {
+                "label": "購入目的",
+                "placeholder": "この商品を購入した価格を入力します。",
+                "description": "この商品を購入した価格。"
+              },
+              "min_price": {
+                "label": "最低価格",
+                "placeholder": "このアイテムを販売する最低価格を入力します。",
+                "description": "この商品を販売したい最低価格。"
+              },
+              "max_price": {
+                "label": "最高価格",
+                "placeholder": "この商品を購入したい最高価格を入力してください。",
+                "description": "このアイテムを購入することを希望する最高価格。"
+              },
+              "owned": {
+                "label": "現在所有している",
+                "placeholder": "現在所有しているこのアイテムの番号を入力してください。",
+                "description": "現在所有しているこのアイテムの番号。"
+              },
+              "quantity": {
+                "label": "量",
+                "placeholder": "管理したいこの商品の数量を入力してください。",
+                "description": "管理するこのアイテムの数量。"
+              },
+              "min_sma": {
+                "label": "最小SMA",
+                "placeholder": "この商品の販売を検討する最小の単純移動平均を入力します。",
+                "description": "このアイテムを販売するために考慮される最小の単純移動平均。"
+              },
+              "min_profit": {
+                "label": "最低利益",
+                "placeholder": "このアイテムを販売するときに得たい最低利益を入力します。",
+                "description": "このアイテムを販売するときに得たい最低限の利益。"
+              },
+              "syndicate": {
+                "label": "シンジケート",
+                "placeholder": "このアイテムに関連付けられたシンジケートを入力します。",
+                "description": "このアイテムに関連付けられたシンジケート。"
+              },
+              "standing_cost": {
+                "label": "常設コスト",
+                "placeholder": "このアイテムに必要な常設コストを入力します。",
+                "description": "このアイテムに必要な常設コスト。"
+              },
+              "is_bulk": {
+                "label": "バルクです",
+                "placeholder": "このアイテムが一括管理されるかどうかを示します。",
+                "description": "このアイテムが一括管理されるかどうかを示します。"
+              }
             },
             "tooltips": {
               "minimum_price": "このアイテムを販売することを希望する最低価格。無効にするには 0 に設定します。",
@@ -2024,10 +2285,11 @@
               "priority": "優先度",
               "buy_quantity": "購入数量",
               "sell_quantity": "販売数量",
-              "operation": "手術",
+              "operations": "運営",
               "actions": {
                 "title": "アクション",
                 "buttons": {
+                  "edit_tooltip": "デバッグライブアイテムエントリの編集",
                   "delete_tooltip": "デバッグライブアイテムエントリの削除"
                 }
               }
@@ -2108,6 +2370,7 @@
         },
         "riven": {
           "title": "リヴェン",
+          "predicted_tooltip": "価格予測モデルを使用して価格が設定されました",
           "datatable": {
             "columns": {
               "attributes": "属性",
@@ -2117,6 +2380,18 @@
         },
         "wish_list": {
           "title": "ウィッシュリスト"
+        },
+        "syndicate": {
+          "title": "シンジケート 👑",
+          "buttons": {
+            "import_items_tooltip": "シンジケートアイテムのインポート"
+          },
+          "datatable": {
+            "columns": {
+              "syndicate_name": "シンジケート",
+              "standing_cost": "常設コスト"
+            }
+          }
         }
       }
     },
@@ -2195,6 +2470,17 @@
           "date_range_label": "日付範囲",
           "date_range_description": "トランザクションをフィルタリングする日付の範囲",
           "date_range_placeholder": "日付範囲を選択してください",
+          "view": {
+            "list": "リスト",
+            "chart": "チャート"
+          },
+          "chart": {
+            "revenue": "収益",
+            "expenses": "経費",
+            "amount": "額",
+            "cumulative_profit": "累計利益",
+            "no_data": "選択したフィルターにトランザクションが見つかりませんでした"
+          },
           "prompts": {
             "update_title": "トランザクションの更新"
           },
@@ -2521,6 +2807,8 @@
             "footer_left": "{{rank}}/8 <polarity/>",
             "footer_right": "MR: {{mastery}}",
             "footer_center": "<stock/>",
+            "get_price": "価格の見積もり",
+            "price_unavailable": "価格がありません",
             "stock_status": {
               "found": "在庫から見つかりました",
               "not_found": "在庫に見つかりません"

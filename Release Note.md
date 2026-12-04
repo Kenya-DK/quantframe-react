@@ -8,6 +8,7 @@
 - 🛠️ Fixed trade processing handling every item twice (the wish-list/stock handler plus a duplicate `handle_item` call), which created duplicate stock entries and transactions. Purchases now reliably land in stock, including purchased wish-list items.
 - 🛠️ Fixed an issue where the trading analytics will turn gray.
 - 🛠️ Fixed a panic (and missing purchase in transaction history) when an in-game trade delivered more items than the buy order requested, e.g. buying 2 copies against a quantity-1 order (#140). The WFM order close quantity is now clamped to the order's remaining quantity, and a failed WFM sync no longer aborts trade processing — the transaction is still recorded.
+- 🛠️ Fixed Portuguese (Brazil) not changing any UI text: `public/lang/pt.json` was missing, so selecting the language silently failed (#139). The file is now generated with all 1431 keys, and a new `scripts/validate-lang.mjs` checks every language in the selector against the source key count.
 
 ## Refactors
 

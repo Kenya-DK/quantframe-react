@@ -15,6 +15,16 @@
   ],
   "common": {
     "not_found": "Nicht gefunden",
+    "date_range": {
+      "label": "Datumsbereich",
+      "options": {
+        "7": "Letzte 7 Tage",
+        "30": "Letzte 30 Tage",
+        "90": "Letzte 90 Tage",
+        "365": "Letzte 365 Tage",
+        "all": "Alle Zeiten"
+      }
+    },
     "buttons": {
       "save": {
         "label": "Speichern"
@@ -27,6 +37,12 @@
       }
     },
     "notifications": {
+      "app_error": {
+        "error": {
+          "title": "Anwendungsfehler",
+          "message": "{{message}}."
+        }
+      },
       "copy_to_clipboard": {
         "title": "In die Zwischenablage kopiert",
         "message": "{{message}} wurde in die Zwischenablage kopiert."
@@ -169,6 +185,54 @@
         "success": {
           "title": "Aktienerfolg verkaufen",
           "message": "Der Lagerartikel {{name}} wurde erfolgreich verkauft."
+        }
+      },
+      "import_syndicate_items": {
+        "error": {
+          "title": "Fehler beim Importieren von Syndikatselementen",
+          "message": "Beim Versuch, Syndikatselemente zu importieren, ist ein Fehler aufgetreten."
+        },
+        "success": {
+          "title": "Syndikatsartikel erfolgreich importieren",
+          "message": "{{count}} Syndikatselemente wurden erfolgreich importiert."
+        }
+      },
+      "update_syndicate_item": {
+        "error": {
+          "title": "Fehler beim Aktualisieren des Syndikatselements",
+          "title_multiple": "Fehler beim Aktualisieren des Syndikatselements",
+          "message": "Beim Versuch, den Syndikatsartikel zu aktualisieren, ist ein Fehler aufgetreten.",
+          "message_multiple": "Beim Versuch, mehrere Syndikatselemente zu aktualisieren, ist ein Fehler aufgetreten."
+        },
+        "success": {
+          "title": "Syndikatsartikel erfolgreich aktualisieren",
+          "title_multiple": "Syndikatsartikel erfolgreich aktualisieren",
+          "message": "Syndikatselement {{name}} wurde erfolgreich aktualisiert.",
+          "message_multiple": "{{count}} Syndikatselemente wurden erfolgreich aktualisiert."
+        }
+      },
+      "delete_syndicate_item": {
+        "error": {
+          "title": "Fehler beim Löschen des Syndikatselements",
+          "title_multiple": "Fehler beim Löschen des Syndikatselements",
+          "message": "Beim Versuch, das Syndikatelement zu löschen, ist ein Fehler aufgetreten.",
+          "message_multiple": "Beim Versuch, mehrere Syndikatselemente zu löschen, ist ein Fehler aufgetreten."
+        },
+        "success": {
+          "title": "Syndikatselement erfolgreich löschen",
+          "title_multiple": "Syndikatselement erfolgreich löschen",
+          "message": "Syndikatselement {{name}} wurde erfolgreich gelöscht.",
+          "message_multiple": "{{count}} Syndikatselemente wurden erfolgreich gelöscht."
+        }
+      },
+      "sell_syndicate_item": {
+        "error": {
+          "title": "Fehler beim Verkauf des Syndikatsartikels",
+          "message": "Beim Versuch, den Syndikatsartikel zu verkaufen, ist ein Fehler aufgetreten."
+        },
+        "success": {
+          "title": "Verkaufen Sie erfolgreich Syndikatsartikel",
+          "message": "Syndikatsartikel {{name}} wurde erfolgreich verkauft."
         }
       },
       "create_wish_list": {
@@ -585,6 +649,8 @@
       "order_limit": "Bestelllimit",
       "overpriced": "Überteuert",
       "underpriced": "Unterbewertet",
+      "max_price_drop": "Maximaler Preisverfall",
+      "insufficient_standing": "Unzureichender Stand",
       "details": {
         "pending": "Warten auf Bearbeitung",
         "live": "Live auf dem Warframe-Markt",
@@ -595,7 +661,9 @@
         "sma_limit": "Wird durch die SMA begrenzt",
         "order_limit": "Ist durch das Bestelllimit begrenzt",
         "overpriced": "Ist überteuert",
-        "underpriced": "Ist unterbewertet"
+        "underpriced": "Ist unterbewertet",
+        "max_price_drop": "Hat einen maximalen Preisverfall",
+        "insufficient_standing": "Der Status reicht nicht aus, um diesen Artikel zu kaufen"
       }
     },
     "stock_mode": {
@@ -606,7 +674,8 @@
     "trade_mode": {
       "buy": "Kaufen",
       "sell": "Verkaufen",
-      "wishlist": "Wunschliste"
+      "wishlist": "Wunschliste",
+      "syndicate": "Syndikat"
     },
     "user_status": {
       "online": "Online",
@@ -619,6 +688,10 @@
       "warning": "Warnung",
       "error": "Fehler",
       "success": "Erfolg"
+    },
+    "cooldown": {
+      "order_same_price": "Abklingzeit zum gleichen Preis",
+      "order_price_change": "Abklingzeit der Preisänderung"
     }
   },
   "context": {
@@ -1120,6 +1193,12 @@
         "buttons": {
           "add": {
             "tooltip": "Debugging-Live-Item-Eintrag hinzufügen"
+          },
+          "edit": {
+            "tooltip": "Debugging-Live-Elementeintrag aktualisieren"
+          },
+          "cancel": {
+            "tooltip": "Bearbeitung abbrechen"
           }
         }
       },
@@ -1225,12 +1304,14 @@
           "email": {
             "label": "E-Mail",
             "placeholder": "E-Mail",
-            "error": "Ungültige E-Mail"
+            "error": "Ungültige E-Mail",
+            "required": "E-Mail ist erforderlich"
           },
           "password": {
             "label": "Passwort",
             "placeholder": "Passwort",
-            "error": "Das Passwort muss mindestens 6 Zeichen enthalten"
+            "error": "Das Passwort muss mindestens 6 Zeichen enthalten",
+            "required": "Passwort ist erforderlich"
           }
         },
         "buttons": {
@@ -1294,7 +1375,8 @@
                   "description": {
                     "all": "Werde alles durchgehen",
                     "riven": "Wird nur durch Risse gehen",
-                    "item": "Ich werde nur die Artikel durchgehen"
+                    "item": "Ich werde nur die Artikel durchgehen",
+                    "syndicate": "Es werden nur Syndikatsartikel durchgegangen"
                   },
                   "placeholder": "Lagermodus",
                   "error": "Ungültiger Lagermodus"
@@ -1387,7 +1469,7 @@
                     "label": "Menge pro Trade",
                     "placeholder": "Menge pro Trade",
                     "error": "Ungültige Menge pro Trade",
-                    "tooltip": "Die Menge der pro Transaktion zu handelnden Waren: HINWEIS: Dies gilt nur für einige Gegenstände wie Arkana",
+                    "tooltip": "Die pro Transaktion zu handelnde Warenmenge",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#quantity-per-trade"
                   },
                   "max_stock_quantity": {
@@ -1397,9 +1479,19 @@
                     "tooltip": "Maximale Menge eines Artikels, die auf Lager sein muss, bevor die WTB-Auftragserstellung gestoppt wird. Auf -1 setzen, um diese Funktion zu deaktivieren.",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-stock-quantity"
                   },
-                  "wts": {
-                    "title": "Wachtturm-Gesellschaft",
-                    "fields": {}
+                  "max_price_drop": {
+                    "label": "Maximale Preiserhöhung",
+                    "placeholder": "Maximale Preiserhöhung",
+                    "error": "Ungültige maximale Preiserhöhung",
+                    "tooltip": "Maximaler Platinanstieg bei Kaufaufträgen. Begrenzt, wie stark Ihr Kaufpreis in einem Zyklus steigen kann. -1 zum Deaktivieren. Wird durch die Mindesteinträge unten überschrieben.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "Min. Käufer oben",
+                    "placeholder": "Min. Käufer oben",
+                    "error": "Ungültige Mindestanzahl an Käufern oben",
+                    "tooltip": "Mindestanzahl an Kaufaufträgen über Ihrem aktuellen Preis, um das Limit für die maximale Preiserhöhung außer Kraft zu setzen. -1 zum Deaktivieren.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
                   }
                 }
               },
@@ -1419,6 +1511,27 @@
                     "error": "Ungültiger Mindestgewinn",
                     "tooltip": "Mindestgewinn, der beim Handel berücksichtigt werden muss",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit"
+                  },
+                  "min_profit_percentage": {
+                    "label": "Mindestgewinnprozentsatz (%)",
+                    "placeholder": "Mindestgewinnprozentsatz",
+                    "error": "Ungültiger Mindestgewinnprozentsatz",
+                    "tooltip": "Mindestgewinn in Prozent des Kaufpreises. Sowohl dies als auch der Mindestgewinn werden durchgesetzt. Zum Deaktivieren auf -1 setzen.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit-percentage"
+                  },
+                  "max_price_drop": {
+                    "label": "Maximaler Preisverfall",
+                    "placeholder": "Maximaler Preisverfall",
+                    "error": "Ungültiger maximaler Preisnachlass",
+                    "tooltip": "Maximaler Platinabfall folgt automatisch. -1 zum Deaktivieren. Wenn die Option deaktiviert ist, richtet sich der Preis immer nach dem niedrigsten Angebot, es sei denn, er wird durch „Mindestangebote unten“ überschrieben.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#max-price-drop"
+                  },
+                  "min_listings_below": {
+                    "label": "Mindesteinträge unten",
+                    "placeholder": "Mindesteinträge unten",
+                    "error": "Ungültige Mindesteinträge unten",
+                    "tooltip": "Mindestanzahl von Angeboten unter Ihrem Preis, um das maximale Preissenkungslimit außer Kraft zu setzen. -1 zum Deaktivieren. Beispiel: 3 bedeutet, dass Sie nur folgen, wenn 4+ Verkäufer unter Ihnen sind.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-listings-below"
                   }
                 }
               },
@@ -1463,6 +1576,75 @@
                   "error": "Ungültiges Aktualisierungsintervall",
                   "tooltip": "Intervall für die Aktualisierung gespaltener Trades",
                   "link": "https://quantframe.app/features/live-trading/settings/riven/wts#update-interval"
+                },
+                "use_predict": {
+                  "label": "Nutzen Sie die Preisvorhersage",
+                  "tooltip": "Verwenden Sie das Riven-Preisvorhersagemodell, um den Listenpreis anstelle des Live-Auktionsdurchschnitts festzulegen.",
+                  "link": "https://quantframe.app/features/live-trading/settings/riven/wts#use-predict"
+                }
+              }
+            },
+            "syndicate": {
+              "title": "Syndikat 👑",
+              "wts": {
+                "title": "Wachtturm-Gesellschaft",
+                "add_syndicate_prompt": {
+                  "title": "Syndikat hinzufügen/bearbeiten",
+                  "syndicate_label": "Syndikat",
+                  "syndicate_placeholder": "Syndikat auswählen",
+                  "standing_label": "Stehen",
+                  "standing_placeholder": "Treten Sie stehend ein",
+                  "add_syndicate_label": "Syndikat hinzufügen/bearbeiten"
+                },
+                "fields": {
+                  "syndicates": {
+                    "label": "Syndikate",
+                    "placeholder": "Syndikate"
+                  },
+                  "volume_threshold": {
+                    "label": "Lautstärkeschwelle",
+                    "placeholder": "Lautstärkeschwelle",
+                    "error": "Ungültiger Lautstärkeschwellenwert",
+                    "tooltip": "Mindestvolumenschwelle, die für den Handel berücksichtigt werden muss",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#volume-threshold"
+                  },
+                  "max_price_drop": {
+                    "label": "Maximale Preiserhöhung",
+                    "placeholder": "Maximale Preiserhöhung",
+                    "error": "Ungültige maximale Preiserhöhung",
+                    "tooltip": "Maximaler Platinanstieg bei Kaufaufträgen. Begrenzt, wie stark Ihr Kaufpreis in einem Zyklus steigen kann. -1 zum Deaktivieren. Wird durch die Mindesteinträge unten überschrieben.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "Min. Käufer oben",
+                    "placeholder": "Min. Käufer oben",
+                    "error": "Ungültige Mindestanzahl an Käufern oben",
+                    "tooltip": "Mindestanzahl an Kaufaufträgen über Ihrem aktuellen Preis, um das Limit für die maximale Preiserhöhung außer Kraft zu setzen. -1 zum Deaktivieren.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
+                  },
+                  "remove_syndicate": {
+                    "label": "Syndikat entfernen",
+                    "placeholder": "Syndikat auswählen"
+                  }
+                },
+                "buttons": {
+                  "clear_tooltip": "Elemente löschen",
+                  "import_tooltip": "Artikel importieren",
+                  "edit_syndicates_label": "Syndikate bearbeiten {{count}}",
+                  "go_back_label": "Geh zurück",
+                  "edit_standing_label": "Stehend bearbeiten"
+                },
+                "datatable": {
+                  "columns": {
+                    "name": "Name",
+                    "standing": "Gesamtstand",
+                    "actions": {
+                      "buttons": {
+                        "ignore_standing_tooltip_enabled": "Ignorieren Sie das Stehen",
+                        "ignore_standing_tooltip_disabled": "Ignorieren Sie das Stehen nicht"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1553,7 +1735,43 @@
                 }
               },
               "buttons": {
-                "export_logs": "Protokollexport"
+                "export_logs": "Protokollexport",
+                "clean_notifications": "Saubere Benachrichtigungen"
+              }
+            },
+            "wf_inventory": {
+              "title": "WF-Inventar",
+              "fields": {
+                "source": {
+                  "label": "Quelle",
+                  "description": "Von welcher Quelle das Inventar geladen werden soll",
+                  "options": {
+                    "none": "Keiner",
+                    "profile": "Profil",
+                    "alecaframe": "Alecaframe",
+                    "file": "Datei"
+                  }
+                },
+                "player_id": {
+                  "label": "Spieler-ID",
+                  "placeholder": "Spieler-ID des Warframe-Kontos",
+                  "tooltip": "Ihre Warframe-Konto-ID, mit der das Profil von api.warframe.com abgerufen wurde"
+                },
+                "path": {
+                  "label": "Weg",
+                  "placeholder": "Pfad zur AlecaFrame lastData.dat-Datei",
+                  "tooltip": "Lassen Sie das Feld leer, um den standardmäßigen AlecaFrame-Datendateipfad zu verwenden"
+                },
+                "file_path": {
+                  "label": "Dateipfad",
+                  "placeholder": "Pfad zu einer JSON-Inventardatei",
+                  "tooltip": "Pfad zu einer einfachen JSON-Inventardatei im lastData/InventoryJson-Format. Die Datei wird überwacht und bei Änderungen neu geladen."
+                }
+              },
+              "buttons": {
+                "update": "Inventar aktualisieren",
+                "update_success": "Inventar aktualisiert",
+                "update_error": "Das Inventar konnte nicht aktualisiert werden"
               }
             }
           }
@@ -1691,13 +1909,56 @@
           "edit": {
             "title": "Bearbeiten",
             "fields": {
-              "bought": "Gekauft für",
-              "minimum_price": "Mindestpreis",
-              "maximum_price": "Maximaler Preis",
-              "owned": "Derzeit im Besitz",
-              "quantity": "Menge",
-              "minimum_sma": "Mindest-SMA",
-              "minimum_profit": "Mindestgewinn"
+              "bought": {
+                "label": "Gekauft für",
+                "placeholder": "Geben Sie den Preis ein, zu dem Sie diesen Artikel gekauft haben.",
+                "description": "Der Preis, zu dem Sie diesen Artikel gekauft haben."
+              },
+              "min_price": {
+                "label": "Mindestpreis",
+                "placeholder": "Geben Sie den Mindestpreis ein, zu dem Sie diesen Artikel verkaufen möchten.",
+                "description": "Der Mindestpreis, zu dem Sie diesen Artikel verkaufen möchten."
+              },
+              "max_price": {
+                "label": "Maximaler Preis",
+                "placeholder": "Geben Sie den Höchstpreis ein, zu dem Sie diesen Artikel kaufen möchten.",
+                "description": "Der Höchstpreis, zu dem Sie diesen Artikel kaufen möchten."
+              },
+              "owned": {
+                "label": "Derzeit im Besitz",
+                "placeholder": "Geben Sie die Nummer dieses Artikels ein, der Sie derzeit besitzen.",
+                "description": "Die Nummer dieses Artikels, den Sie derzeit besitzen."
+              },
+              "quantity": {
+                "label": "Menge",
+                "placeholder": "Geben Sie die Menge dieses Artikels ein, die Sie verwalten möchten.",
+                "description": "Die Menge dieses Artikels, die Sie verwalten möchten."
+              },
+              "min_sma": {
+                "label": "Mindest-SMA",
+                "placeholder": "Geben Sie den minimalen einfachen gleitenden Durchschnitt ein, der beim Verkauf dieses Artikels berücksichtigt werden soll.",
+                "description": "Der minimale einfache gleitende Durchschnitt, der beim Verkauf dieses Artikels berücksichtigt werden muss."
+              },
+              "min_profit": {
+                "label": "Mindestgewinn",
+                "placeholder": "Geben Sie den Mindestgewinn ein, den Sie beim Verkauf dieses Artikels erzielen möchten.",
+                "description": "Der Mindestgewinn, den Sie beim Verkauf dieses Artikels erzielen möchten."
+              },
+              "syndicate": {
+                "label": "Syndikat",
+                "placeholder": "Geben Sie das mit diesem Artikel verknüpfte Syndikat ein.",
+                "description": "Das mit diesem Artikel verknüpfte Syndikat."
+              },
+              "standing_cost": {
+                "label": "Ständige Kosten",
+                "placeholder": "Geben Sie die für diesen Artikel erforderlichen Standkosten ein.",
+                "description": "Die für diesen Artikel erforderlichen Grundkosten."
+              },
+              "is_bulk": {
+                "label": "Ist Masse",
+                "placeholder": "Geben Sie an, ob dieser Artikel in großen Mengen verwaltet wird.",
+                "description": "Gibt an, ob dieses Element in großen Mengen verwaltet wird."
+              }
             },
             "tooltips": {
               "minimum_price": "Der Mindestpreis, zu dem Sie diesen Artikel verkaufen möchten. Zum Deaktivieren auf 0 setzen.",
@@ -2024,10 +2285,11 @@
               "priority": "Priorität",
               "buy_quantity": "Menge kaufen",
               "sell_quantity": "Menge verkaufen",
-              "operation": "Betrieb",
+              "operations": "Operationen",
               "actions": {
                 "title": "Aktionen",
                 "buttons": {
+                  "edit_tooltip": "Bearbeiten Sie den Debugging-Live-Item-Eintrag",
                   "delete_tooltip": "Debugging-Live-Item-Eintrag löschen"
                 }
               }
@@ -2108,6 +2370,7 @@
         },
         "riven": {
           "title": "Riven",
+          "predicted_tooltip": "Der Preis wurde mithilfe des Preisvorhersagemodells festgelegt",
           "datatable": {
             "columns": {
               "attributes": "Attribute",
@@ -2117,6 +2380,18 @@
         },
         "wish_list": {
           "title": "Wunschliste"
+        },
+        "syndicate": {
+          "title": "Syndikat 👑",
+          "buttons": {
+            "import_items_tooltip": "Syndikatsartikel importieren"
+          },
+          "datatable": {
+            "columns": {
+              "syndicate_name": "Syndikat",
+              "standing_cost": "Ständige Kosten"
+            }
+          }
         }
       }
     },
@@ -2195,6 +2470,17 @@
           "date_range_label": "Datumsbereich",
           "date_range_description": "Datumsbereich zum Filtern von Transaktionen",
           "date_range_placeholder": "Wählen Sie den Datumsbereich aus",
+          "view": {
+            "list": "Liste",
+            "chart": "Diagramm"
+          },
+          "chart": {
+            "revenue": "Einnahmen",
+            "expenses": "Kosten",
+            "amount": "Menge",
+            "cumulative_profit": "Kumulierter Gewinn",
+            "no_data": "Für die ausgewählten Filter wurden keine Transaktionen gefunden"
+          },
           "prompts": {
             "update_title": "Transaktion aktualisieren"
           },
@@ -2521,6 +2807,8 @@
             "footer_left": "{{rank}}/8 <polarity/>",
             "footer_right": "HERR: {{mastery}}",
             "footer_center": "<stock/>",
+            "get_price": "Schätzpreis",
+            "price_unavailable": "Preis nicht verfügbar",
             "stock_status": {
               "found": "Im Inventar gefunden",
               "not_found": "Nicht im Inventar gefunden"

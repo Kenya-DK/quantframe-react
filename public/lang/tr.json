@@ -15,6 +15,16 @@
   ],
   "common": {
     "not_found": "Bulunamadı",
+    "date_range": {
+      "label": "Tarih Aralığı",
+      "options": {
+        "7": "Son 7 gün",
+        "30": "Son 30 gün",
+        "90": "Son 90 gün",
+        "365": "Son 365 gün",
+        "all": "Tüm zamanlar"
+      }
+    },
     "buttons": {
       "save": {
         "label": "Kaydetmek"
@@ -27,6 +37,12 @@
       }
     },
     "notifications": {
+      "app_error": {
+        "error": {
+          "title": "Uygulama Hatası",
+          "message": "{{message}}."
+        }
+      },
       "copy_to_clipboard": {
         "title": "Panoya kopyalandı",
         "message": "{{message}} panoya kopyalandı."
@@ -169,6 +185,54 @@
         "success": {
           "title": "Hisse Senedi Satış Başarısı",
           "message": "{{name}} stok kalemi başarıyla satıldı."
+        }
+      },
+      "import_syndicate_items": {
+        "error": {
+          "title": "Sendikasyon Öğelerini İçe Aktarma Hatası",
+          "message": "Ortaklık öğeleri içe aktarılmaya çalışılırken bir hata oluştu."
+        },
+        "success": {
+          "title": "Sendikasyon Öğelerini İçe Aktarma Başarılı",
+          "message": "{{count}} ortak öğeler başarıyla içe aktarıldı."
+        }
+      },
+      "update_syndicate_item": {
+        "error": {
+          "title": "Sendikasyon Öğesini Güncelle Hatası",
+          "title_multiple": "Sendikasyon Öğesini Güncelle Hatası",
+          "message": "Ortak öğe öğesi güncellenmeye çalışılırken bir hata oluştu.",
+          "message_multiple": "Birden çok dağıtım öğesi güncellenmeye çalışılırken bir hata oluştu."
+        },
+        "success": {
+          "title": "Sendika Öğesini Güncelleme Başarısı",
+          "title_multiple": "Sendika Öğesini Güncelleme Başarısı",
+          "message": "{{name}} sendikasyon öğesi başarıyla güncellendi.",
+          "message_multiple": "{{count}} sendikasyon öğeleri başarıyla güncellendi."
+        }
+      },
+      "delete_syndicate_item": {
+        "error": {
+          "title": "Sendikasyon Öğesini Sil Hatası",
+          "title_multiple": "Sendikasyon Öğesini Sil Hatası",
+          "message": "Ortak öğeyi silmeye çalışırken bir hata oluştu.",
+          "message_multiple": "Birden çok dağıtım öğesi silinmeye çalışılırken bir hata oluştu."
+        },
+        "success": {
+          "title": "Sendikasyon Öğesini Silme Başarısı",
+          "title_multiple": "Sendikasyon Öğesini Silme Başarısı",
+          "message": "{{name}} sendikasyon öğesi başarıyla silindi.",
+          "message_multiple": "{{count}} sendikasyon öğeleri başarıyla silindi."
+        }
+      },
+      "sell_syndicate_item": {
+        "error": {
+          "title": "Sendikasyon Öğesi Satma Hatası",
+          "message": "Ortaklık öğesi satılmaya çalışılırken bir hata oluştu."
+        },
+        "success": {
+          "title": "Sendika Öğesi Sat Başarılı",
+          "message": "{{name}} Sendikasyon öğesi başarıyla satıldı."
         }
       },
       "create_wish_list": {
@@ -585,6 +649,8 @@
       "order_limit": "Sipariş Limiti",
       "overpriced": "Aşırı pahalı",
       "underpriced": "Düşük fiyatlı",
+      "max_price_drop": "Maksimum Fiyat Düşüşü",
+      "insufficient_standing": "Yetersiz Duruş",
       "details": {
         "pending": "İşlenmeyi bekleyen",
         "live": "Warframe Market'te Canlı",
@@ -595,7 +661,9 @@
         "sma_limit": "SMA ile sınırlıdır",
         "order_limit": "Sipariş limiti ile sınırlıdır",
         "overpriced": "Aşırı pahalı",
-        "underpriced": "Düşük fiyatlı"
+        "underpriced": "Düşük fiyatlı",
+        "max_price_drop": "Maksimum fiyat düşüşü var",
+        "insufficient_standing": "Bu öğeyi satın almak için yeterli duruş yok"
       }
     },
     "stock_mode": {
@@ -606,7 +674,8 @@
     "trade_mode": {
       "buy": "Satın almak",
       "sell": "Satmak",
-      "wishlist": "İstek listesi"
+      "wishlist": "İstek listesi",
+      "syndicate": "Sendika"
     },
     "user_status": {
       "online": "Çevrimiçi",
@@ -619,6 +688,10 @@
       "warning": "Uyarı",
       "error": "Hata",
       "success": "Başarı"
+    },
+    "cooldown": {
+      "order_same_price": "Aynı Fiyat Bekleme Süresi",
+      "order_price_change": "Fiyat Değişikliği Bekleme Süresi"
     }
   },
   "context": {
@@ -1120,6 +1193,12 @@
         "buttons": {
           "add": {
             "tooltip": "Hata ayıklama canlı öğe girişi ekle"
+          },
+          "edit": {
+            "tooltip": "Canlı öğe girişinde hata ayıklamayı güncelle"
+          },
+          "cancel": {
+            "tooltip": "Düzenlemeyi iptal et"
           }
         }
       },
@@ -1225,12 +1304,14 @@
           "email": {
             "label": "E-posta",
             "placeholder": "E-posta",
-            "error": "Geçersiz e-posta"
+            "error": "Geçersiz e-posta",
+            "required": "E-posta gerekli"
           },
           "password": {
             "label": "Şifre",
             "placeholder": "Şifre",
-            "error": "Şifre en az 6 karakter içermelidir"
+            "error": "Şifre en az 6 karakter içermelidir",
+            "required": "Şifre gerekli"
           }
         },
         "buttons": {
@@ -1294,7 +1375,8 @@
                   "description": {
                     "all": "Her şeyin içinden geçecek",
                     "riven": "Sadece yarıklardan geçecek",
-                    "item": "Yalnızca öğeler üzerinden geçilecek"
+                    "item": "Yalnızca öğeler üzerinden geçilecek",
+                    "syndicate": "Yalnızca sendika öğelerinden geçilecek"
                   },
                   "placeholder": "Stok Modu",
                   "error": "Geçersiz stok modu"
@@ -1387,7 +1469,7 @@
                     "label": "İşlem Başına Miktar",
                     "placeholder": "İşlem Başına Miktar",
                     "error": "İşlem başına geçersiz miktar",
-                    "tooltip": "İşlem başına ticareti yapılacak mal miktarı: NOT bu yalnızca büyüler gibi bazı öğeler için geçerlidir.",
+                    "tooltip": "İşlem başına ticareti yapılacak mal miktarı",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#quantity-per-trade"
                   },
                   "max_stock_quantity": {
@@ -1397,9 +1479,19 @@
                     "tooltip": "WTB sipariş oluşturmayı durdurmadan önce stokta bulunması gereken maksimum öğe miktarı. Bu özelliği devre dışı bırakmak için -1'e ayarlayın.",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-stock-quantity"
                   },
-                  "wts": {
-                    "title": "WTS",
-                    "fields": {}
+                  "max_price_drop": {
+                    "label": "Maksimum Fiyat Artışı",
+                    "placeholder": "Maksimum Fiyat Artışı",
+                    "error": "Geçersiz maksimum fiyat artışı",
+                    "tooltip": "Satın alma emirlerinde takip edilecek maksimum platin artışı. Satın alma fiyatınızın bir döngüde ne kadar artabileceğini sınırlar. -1 devre dışı bırakmak için. Aşağıdaki Min Listelemeler Tarafından Geçersiz Kıldı.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "Minimum Alıcı Sayısı Yukarıda",
+                    "placeholder": "Minimum Alıcı Sayısı Yukarıda",
+                    "error": "Yukarıda geçersiz min. alıcı sayısı",
+                    "tooltip": "Maksimum Fiyat Artışı sınırını geçersiz kılmak için mevcut fiyatınızın üzerindeki minimum satın alma siparişi sayısı. -1 devre dışı bırakmak için.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
                   }
                 }
               },
@@ -1419,6 +1511,27 @@
                     "error": "Geçersiz minimum kâr",
                     "tooltip": "Ticaret için dikkate alınması gereken minimum kar",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit"
+                  },
+                  "min_profit_percentage": {
+                    "label": "Minimum Kar Yüzdesi (%)",
+                    "placeholder": "Minimum Kar Yüzdesi",
+                    "error": "Geçersiz minimum kar yüzdesi",
+                    "tooltip": "Satın alma fiyatının yüzdesi olarak minimum kar. Hem bu hem de Minimum Kar uygulanır. Devre dışı bırakmak için -1'e ayarlayın.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit-percentage"
+                  },
+                  "max_price_drop": {
+                    "label": "Maksimum Fiyat Düşüşü",
+                    "placeholder": "Maksimum Fiyat Düşüşü",
+                    "error": "Geçersiz maksimum fiyat düşüşü",
+                    "tooltip": "Otomatik olarak takip edilecek maksimum platin düşüşü. -1 devre dışı bırakmak için. Devre dışı bırakıldığında, Aşağıdaki Min Listelemeler tarafından geçersiz kılınmadığı sürece fiyat her zaman en düşük listeyi takip edecektir.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#max-price-drop"
+                  },
+                  "min_listings_below": {
+                    "label": "Aşağıdaki Min Listelemeler",
+                    "placeholder": "Aşağıdaki Min Listelemeler",
+                    "error": "Aşağıdaki minimum listeler geçersiz",
+                    "tooltip": "Maksimum fiyat düşüşü sınırını geçersiz kılmak için fiyatınızın altındaki minimum listeleme sayısı. -1 devre dışı bırakmak için. Örnek: 3, yalnızca 4'ten fazla satıcı altınızda olduğunda takip etmek anlamına gelir.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-listings-below"
                   }
                 }
               },
@@ -1463,6 +1576,75 @@
                   "error": "Geçersiz güncelleme aralığı",
                   "tooltip": "Riven işlemlerini güncelleme aralığı",
                   "link": "https://quantframe.app/features/live-trading/settings/riven/wts#update-interval"
+                },
+                "use_predict": {
+                  "label": "Fiyat Tahminini Kullan",
+                  "tooltip": "Canlı açık artırma ortalaması yerine liste fiyatını belirlemek için parçalanmış fiyat tahmin modelini kullanın.",
+                  "link": "https://quantframe.app/features/live-trading/settings/riven/wts#use-predict"
+                }
+              }
+            },
+            "syndicate": {
+              "title": "Sendika 👑",
+              "wts": {
+                "title": "WTS",
+                "add_syndicate_prompt": {
+                  "title": "Sendika Ekle/Düzenle",
+                  "syndicate_label": "Sendika",
+                  "syndicate_placeholder": "Sendika seçin",
+                  "standing_label": "Ayakta",
+                  "standing_placeholder": "Ayakta girin",
+                  "add_syndicate_label": "Sendika Ekle/Düzenle"
+                },
+                "fields": {
+                  "syndicates": {
+                    "label": "Sendikalar",
+                    "placeholder": "Sendikalar"
+                  },
+                  "volume_threshold": {
+                    "label": "Hacim Eşiği",
+                    "placeholder": "Hacim Eşiği",
+                    "error": "Geçersiz ses eşiği",
+                    "tooltip": "Ticaret için dikkate alınması gereken minimum hacim eşiği",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#volume-threshold"
+                  },
+                  "max_price_drop": {
+                    "label": "Maksimum Fiyat Artışı",
+                    "placeholder": "Maksimum Fiyat Artışı",
+                    "error": "Geçersiz maksimum fiyat artışı",
+                    "tooltip": "Satın alma emirlerinde takip edilecek maksimum platin artışı. Satın alma fiyatınızın bir döngüde ne kadar artabileceğini sınırlar. -1 devre dışı bırakmak için. Aşağıdaki Min Listelemeler Tarafından Geçersiz Kıldı.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "Minimum Alıcı Sayısı Yukarıda",
+                    "placeholder": "Minimum Alıcı Sayısı Yukarıda",
+                    "error": "Yukarıda geçersiz min. alıcı sayısı",
+                    "tooltip": "Maksimum Fiyat Artışı sınırını geçersiz kılmak için mevcut fiyatınızın üzerindeki minimum satın alma siparişi sayısı. -1 devre dışı bırakmak için.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
+                  },
+                  "remove_syndicate": {
+                    "label": "Sendikayı Kaldır",
+                    "placeholder": "Sendika seçin"
+                  }
+                },
+                "buttons": {
+                  "clear_tooltip": "Öğeleri Temizle",
+                  "import_tooltip": "Öğeleri İçe Aktar",
+                  "edit_syndicates_label": "Sendikaları Düzenle {{count}}",
+                  "go_back_label": "Geri gitmek",
+                  "edit_standing_label": "Durumu Düzenle"
+                },
+                "datatable": {
+                  "columns": {
+                    "name": "İsim",
+                    "standing": "Toplam Ayakta",
+                    "actions": {
+                      "buttons": {
+                        "ignore_standing_tooltip_enabled": "Ayakta Durmayı Yoksay",
+                        "ignore_standing_tooltip_disabled": "Ayakta Durmayı İhmal Etmeyin"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1553,7 +1735,43 @@
                 }
               },
               "buttons": {
-                "export_logs": "Günlük Dışa Aktarma"
+                "export_logs": "Günlük Dışa Aktarma",
+                "clean_notifications": "Bildirimleri Temizle"
+              }
+            },
+            "wf_inventory": {
+              "title": "WF Envanteri",
+              "fields": {
+                "source": {
+                  "label": "Kaynak",
+                  "description": "Envanterin hangi kaynaktan yükleneceği",
+                  "options": {
+                    "none": "Hiçbiri",
+                    "profile": "Profil",
+                    "alecaframe": "Alecaframe",
+                    "file": "Dosya"
+                  }
+                },
+                "player_id": {
+                  "label": "Oyuncu Kimliği",
+                  "placeholder": "Warframe hesap oyuncu kimliği",
+                  "tooltip": "api.warframe.com adresinden profili almak için kullanılan Warframe hesap kimliğiniz"
+                },
+                "path": {
+                  "label": "Yol",
+                  "placeholder": "AlecaFrame lastData.dat dosyasının yolu",
+                  "tooltip": "Varsayılan AlecaFrame veri dosyası yolunu kullanmak için boş bırakın"
+                },
+                "file_path": {
+                  "label": "Dosya Yolu",
+                  "placeholder": "JSON envanter dosyasının yolu",
+                  "tooltip": "LastData/InventoryJson biçimindeki düz bir JSON envanter dosyasının yolu. Dosya izlenir ve değiştiğinde yeniden yüklenir."
+                }
+              },
+              "buttons": {
+                "update": "Envanteri Yenile",
+                "update_success": "Envanter güncellendi",
+                "update_error": "Envanter güncellenemedi"
               }
             }
           }
@@ -1691,13 +1909,56 @@
           "edit": {
             "title": "Düzenlemek",
             "fields": {
-              "bought": "Şunun için satın alındı:",
-              "minimum_price": "Asgari Fiyat",
-              "maximum_price": "Maksimum Fiyat",
-              "owned": "Şu anda sahip olunan",
-              "quantity": "Miktar",
-              "minimum_sma": "Minimum SMA",
-              "minimum_profit": "Asgari Kar"
+              "bought": {
+                "label": "Şunun için satın alındı:",
+                "placeholder": "Bu ürünü satın aldığınız fiyatı girin.",
+                "description": "Bu ürünü satın aldığınız fiyat."
+              },
+              "min_price": {
+                "label": "Asgari Fiyat",
+                "placeholder": "Bu ürünü satmak istediğiniz minimum fiyatı girin.",
+                "description": "Bu ürünü satmak istediğiniz minimum fiyat."
+              },
+              "max_price": {
+                "label": "Maksimum Fiyat",
+                "placeholder": "Bu ürünü satın almak istediğiniz maksimum fiyatı girin.",
+                "description": "Bu ürünü satın almak istediğiniz maksimum fiyat."
+              },
+              "owned": {
+                "label": "Şu anda sahip olunan",
+                "placeholder": "Şu anda sahip olduğunuz bu öğenin numarasını girin.",
+                "description": "Şu anda sahip olduğunuz bu öğenin numarası."
+              },
+              "quantity": {
+                "label": "Miktar",
+                "placeholder": "Yönetmek istediğiniz bu öğenin miktarını girin.",
+                "description": "Yönetmek istediğiniz bu öğenin miktarı."
+              },
+              "min_sma": {
+                "label": "Minimum SMA",
+                "placeholder": "Bu ürünü satmak için dikkate alınacak minimum basit hareketli ortalamayı girin.",
+                "description": "Bu ürünün satışı için dikkate alınması gereken minimum basit hareketli ortalama."
+              },
+              "min_profit": {
+                "label": "Asgari Kar",
+                "placeholder": "Bu ürünü satarken elde etmek istediğiniz minimum karı girin.",
+                "description": "Bu ürünü satarken elde etmek istediğiniz minimum kar."
+              },
+              "syndicate": {
+                "label": "Sendika",
+                "placeholder": "Bu öğeyle ilişkili sendikayı girin.",
+                "description": "Bu öğeyle ilişkili sendika."
+              },
+              "standing_cost": {
+                "label": "Daimi Maliyet",
+                "placeholder": "Bu kalem için gereken sabit maliyeti girin.",
+                "description": "Bu öğe için gereken ayakta kalma maliyeti."
+              },
+              "is_bulk": {
+                "label": "Toplu mu",
+                "placeholder": "Bu öğenin toplu olarak yönetilip yönetilmediğini belirtin.",
+                "description": "Bu öğenin toplu olarak yönetilip yönetilmediğini belirtir."
+              }
             },
             "tooltips": {
               "minimum_price": "Bu ürünü satmak istediğiniz minimum fiyat. Devre dışı bırakmak için 0'a ayarlayın.",
@@ -2024,10 +2285,11 @@
               "priority": "Öncelik",
               "buy_quantity": "Satın Alma Miktarı",
               "sell_quantity": "Satış Miktarı",
-              "operation": "Operasyon",
+              "operations": "Operasyonlar",
               "actions": {
                 "title": "Eylemler",
                 "buttons": {
+                  "edit_tooltip": "Hata Ayıklama Canlı Öğe Girişini Düzenle",
                   "delete_tooltip": "Hata Ayıklama Canlı Öğe Girişini Sil"
                 }
               }
@@ -2108,6 +2370,7 @@
         },
         "riven": {
           "title": "Yırtılmış",
+          "predicted_tooltip": "Fiyat, fiyat tahmin modeli kullanılarak belirlendi",
           "datatable": {
             "columns": {
               "attributes": "Nitelikler",
@@ -2117,6 +2380,18 @@
         },
         "wish_list": {
           "title": "İstek listesi"
+        },
+        "syndicate": {
+          "title": "Sendika 👑",
+          "buttons": {
+            "import_items_tooltip": "Sendikasyon Öğelerini İçe Aktar"
+          },
+          "datatable": {
+            "columns": {
+              "syndicate_name": "Sendika",
+              "standing_cost": "Daimi Maliyet"
+            }
+          }
         }
       }
     },
@@ -2195,6 +2470,17 @@
           "date_range_label": "Tarih Aralığı",
           "date_range_description": "İşlemlerin filtreleneceği tarih aralığı",
           "date_range_placeholder": "Tarih aralığını seçin",
+          "view": {
+            "list": "Liste",
+            "chart": "Çizelge"
+          },
+          "chart": {
+            "revenue": "Hasılat",
+            "expenses": "Giderler",
+            "amount": "Miktar",
+            "cumulative_profit": "Kümülatif Kâr",
+            "no_data": "Seçilen filtreler için işlem bulunamadı"
+          },
           "prompts": {
             "update_title": "İşlemi Güncelle"
           },
@@ -2521,6 +2807,8 @@
             "footer_left": "{{rank}}/8 <polarity/>",
             "footer_right": "Bay: {{mastery}}",
             "footer_center": "<stock/>",
+            "get_price": "Tahmini fiyat",
+            "price_unavailable": "Fiyat mevcut değil",
             "stock_status": {
               "found": "Envanterde bulunan",
               "not_found": "Envanterde bulunamadı"

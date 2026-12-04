@@ -15,6 +15,16 @@
   ],
   "common": {
     "not_found": "찾을 수 없음",
+    "date_range": {
+      "label": "기간",
+      "options": {
+        "7": "지난 7일",
+        "30": "지난 30일",
+        "90": "지난 90일",
+        "365": "지난 365일",
+        "all": "모든 시간"
+      }
+    },
     "buttons": {
       "save": {
         "label": "구하다"
@@ -27,6 +37,12 @@
       }
     },
     "notifications": {
+      "app_error": {
+        "error": {
+          "title": "애플리케이션 오류",
+          "message": "{{message}}."
+        }
+      },
       "copy_to_clipboard": {
         "title": "클립보드에 복사됨",
         "message": "{{message}}이(가) 클립보드에 복사되었습니다."
@@ -169,6 +185,54 @@
         "success": {
           "title": "주식 판매 성공",
           "message": "재고 품목 {{name}}이(가) 성공적으로 판매되었습니다."
+        }
+      },
+      "import_syndicate_items": {
+        "error": {
+          "title": "신디케이트 아이템 가져오기 오류",
+          "message": "신디케이트 아이템을 가져오는 중 오류가 발생했습니다."
+        },
+        "success": {
+          "title": "신디케이트 아이템 가져오기 성공",
+          "message": "{{count}} 신디케이트 아이템을 성공적으로 가져왔습니다."
+        }
+      },
+      "update_syndicate_item": {
+        "error": {
+          "title": "신디케이트 아이템 업데이트 오류",
+          "title_multiple": "신디케이트 아이템 업데이트 오류",
+          "message": "신디케이트 아이템을 업데이트하는 동안 오류가 발생했습니다.",
+          "message_multiple": "여러 신디케이트 항목을 업데이트하는 동안 오류가 발생했습니다."
+        },
+        "success": {
+          "title": "업데이트 신디케이트 아이템 성공",
+          "title_multiple": "업데이트 신디케이트 아이템 성공",
+          "message": "신디케이트 항목 {{name}}이(가) 성공적으로 업데이트되었습니다.",
+          "message_multiple": "{{count}} 신디케이트 항목이 성공적으로 업데이트되었습니다."
+        }
+      },
+      "delete_syndicate_item": {
+        "error": {
+          "title": "신디케이트 아이템 삭제 오류",
+          "title_multiple": "신디케이트 아이템 삭제 오류",
+          "message": "신디케이트 항목을 삭제하는 동안 오류가 발생했습니다.",
+          "message_multiple": "여러 신디케이트 항목을 삭제하는 동안 오류가 발생했습니다."
+        },
+        "success": {
+          "title": "신디케이트 아이템 삭제 성공",
+          "title_multiple": "신디케이트 아이템 삭제 성공",
+          "message": "신디케이트 항목 {{name}}이(가) 성공적으로 삭제되었습니다.",
+          "message_multiple": "{{count}} 신디케이트 항목이 성공적으로 삭제되었습니다."
+        }
+      },
+      "sell_syndicate_item": {
+        "error": {
+          "title": "신디케이트 아이템 판매 오류",
+          "message": "신디케이트 아이템을 판매하는 중 오류가 발생했습니다."
+        },
+        "success": {
+          "title": "신디케이트 아이템 판매 성공",
+          "message": "신디케이트 아이템 {{name}}이(가) 성공적으로 판매되었습니다."
         }
       },
       "create_wish_list": {
@@ -585,6 +649,8 @@
       "order_limit": "주문한도",
       "overpriced": "가격이 너무 비싸다",
       "underpriced": "가격이 저렴함",
+      "max_price_drop": "최대 가격 하락",
+      "insufficient_standing": "불충분한 자세",
       "details": {
         "pending": "처리 대기 중",
         "live": "워프레임 마켓에서 라이브",
@@ -595,7 +661,9 @@
         "sma_limit": "SMA에 의해 제한됨",
         "order_limit": "주문 제한에 의해 제한됩니다",
         "overpriced": "가격이 너무 비싸다",
-        "underpriced": "가격이 저렴함"
+        "underpriced": "가격이 저렴함",
+        "max_price_drop": "최대 가격 인하 있음",
+        "insufficient_standing": "이 항목을 구매할 수 있는 자격이 충분하지 않습니다."
       }
     },
     "stock_mode": {
@@ -606,7 +674,8 @@
     "trade_mode": {
       "buy": "구입하다",
       "sell": "팔다",
-      "wishlist": "위시리스트"
+      "wishlist": "위시리스트",
+      "syndicate": "신디케이트"
     },
     "user_status": {
       "online": "온라인",
@@ -619,6 +688,10 @@
       "warning": "경고",
       "error": "오류",
       "success": "성공"
+    },
+    "cooldown": {
+      "order_same_price": "동일한 가격 쿨다운",
+      "order_price_change": "가격 변경 쿨다운"
     }
   },
   "context": {
@@ -1120,6 +1193,12 @@
         "buttons": {
           "add": {
             "tooltip": "디버깅 라이브 항목 항목 추가"
+          },
+          "edit": {
+            "tooltip": "실시간 항목 항목 디버깅 업데이트"
+          },
+          "cancel": {
+            "tooltip": "편집 취소"
           }
         }
       },
@@ -1225,12 +1304,14 @@
           "email": {
             "label": "이메일",
             "placeholder": "이메일",
-            "error": "잘못된 이메일"
+            "error": "잘못된 이메일",
+            "required": "이메일은 필수입니다"
           },
           "password": {
             "label": "비밀번호",
             "placeholder": "비밀번호",
-            "error": "비밀번호는 6자 이상이어야 합니다."
+            "error": "비밀번호는 6자 이상이어야 합니다.",
+            "required": "비밀번호가 필요합니다"
           }
         },
         "buttons": {
@@ -1294,7 +1375,8 @@
                   "description": {
                     "all": "모두 겪게 될 거야",
                     "riven": "리벤스만 통과함",
-                    "item": "항목만 통과합니다."
+                    "item": "항목만 통과합니다.",
+                    "syndicate": "신디케이트 아이템만 통과합니다"
                   },
                   "placeholder": "스톡 모드",
                   "error": "잘못된 재고 모드"
@@ -1387,7 +1469,7 @@
                     "label": "거래당 수량",
                     "placeholder": "거래당 수량",
                     "error": "거래당 유효하지 않은 수량",
-                    "tooltip": "거래당 거래할 상품 수량: 참고 이는 아케인과 같은 일부 아이템에만 유효합니다.",
+                    "tooltip": "거래 당 거래할 상품의 수량",
                     "link": "https://Quantframe.app/features/live-trading/settings/item/wtb#Quantity-per-trade"
                   },
                   "max_stock_quantity": {
@@ -1397,9 +1479,19 @@
                     "tooltip": "WTB 주문 생성을 중지하기 전에 재고로 보유할 수 있는 품목의 최대 수량입니다. 이 기능을 비활성화하려면 -1로 설정하십시오.",
                     "link": "https://Quantframe.app/features/live-trading/settings/item/wtb#max-stock-Quantity"
                   },
-                  "wts": {
-                    "title": "WTS",
-                    "fields": {}
+                  "max_price_drop": {
+                    "label": "최대 가격 인상",
+                    "placeholder": "최대 가격 인상",
+                    "error": "잘못된 최대 가격 인상",
+                    "tooltip": "구매 주문에 따른 최대 플래티넘 증가량입니다. 한 주기에 구매 가격이 얼마나 오를 수 있는지 제한합니다. -1은 비활성화합니다. 아래 최소 목록으로 재정의됩니다.",
+                    "link": "https://Quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "위의 최소 구매자",
+                    "placeholder": "위의 최소 구매자",
+                    "error": "위의 최소 구매자가 잘못되었습니다.",
+                    "tooltip": "최대 가격 인상 한도를 무시하기 위한 현재 가격보다 높은 최소 구매 주문 수입니다. -1은 비활성화합니다.",
+                    "link": "https://Quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
                   }
                 }
               },
@@ -1419,6 +1511,27 @@
                     "error": "잘못된 최소 이익",
                     "tooltip": "거래를 위해 고려해야 할 최소 이익",
                     "link": "https://Quantframe.app/features/live-trading/settings/item/wts#min-profit"
+                  },
+                  "min_profit_percentage": {
+                    "label": "최소 이익 비율(%)",
+                    "placeholder": "최소 이익 비율",
+                    "error": "잘못된 최소 이익 비율",
+                    "tooltip": "구매 가격의 백분율로 표시되는 최소 이익입니다. 이 값과 최소 이익이 모두 적용됩니다. 비활성화하려면 -1로 설정합니다.",
+                    "link": "https://Quantframe.app/features/live-trading/settings/item/wts#min-profit-percentage"
+                  },
+                  "max_price_drop": {
+                    "label": "최대 가격 하락",
+                    "placeholder": "최대 가격 하락",
+                    "error": "잘못된 최대 가격 인하",
+                    "tooltip": "자동으로 따라오는 최대 플래티넘 드롭입니다. -1은 비활성화합니다. 비활성화되면 아래 최소 목록으로 재정의되지 않는 한 가격은 항상 가장 낮은 목록을 따릅니다.",
+                    "link": "https://Quantframe.app/features/live-trading/settings/item/wts#max-price-drop"
+                  },
+                  "min_listings_below": {
+                    "label": "아래 최소 목록",
+                    "placeholder": "아래 최소 목록",
+                    "error": "아래의 최소 목록이 잘못되었습니다.",
+                    "tooltip": "최대 가격 인하 한도를 무시하기 위한 가격 아래의 최소 목록 수입니다. -1은 비활성화합니다. 예: 3은 귀하 아래에 4명 이상의 판매자가 있는 경우에만 후속 조치를 취함을 의미합니다.",
+                    "link": "https://Quantframe.app/features/live-trading/settings/item/wts#min-listings-below"
                   }
                 }
               },
@@ -1463,6 +1576,75 @@
                   "error": "잘못된 업데이트 간격",
                   "tooltip": "리븐 거래 업데이트 간격",
                   "link": "https://Quantframe.app/features/live-trading/settings/riven/wts#update-interval"
+                },
+                "use_predict": {
+                  "label": "가격 예측 사용",
+                  "tooltip": "실시간 경매 평균 대신 리벤 가격 예측 모델을 사용하여 등재 가격을 설정하세요.",
+                  "link": "https://Quantframe.app/features/live-trading/settings/riven/wts#use-predict"
+                }
+              }
+            },
+            "syndicate": {
+              "title": "신디케이트 🌻",
+              "wts": {
+                "title": "WTS",
+                "add_syndicate_prompt": {
+                  "title": "신디케이트 추가/수정",
+                  "syndicate_label": "신디케이트",
+                  "syndicate_placeholder": "신디케이트 선택",
+                  "standing_label": "서 있는",
+                  "standing_placeholder": "입장하다",
+                  "add_syndicate_label": "신디케이트 추가/수정"
+                },
+                "fields": {
+                  "syndicates": {
+                    "label": "신디케이트",
+                    "placeholder": "신디케이트"
+                  },
+                  "volume_threshold": {
+                    "label": "볼륨 임계값",
+                    "placeholder": "볼륨 임계값",
+                    "error": "잘못된 볼륨 임계값",
+                    "tooltip": "거래를 위해 고려해야 할 최소 거래량 기준",
+                    "link": "https://Quantframe.app/features/live-trading/settings/item/wts#volume-threshold"
+                  },
+                  "max_price_drop": {
+                    "label": "최대 가격 인상",
+                    "placeholder": "최대 가격 인상",
+                    "error": "잘못된 최대 가격 인상",
+                    "tooltip": "구매 주문에 따른 최대 플래티넘 증가량입니다. 한 주기에 구매 가격이 얼마나 오를 수 있는지 제한합니다. -1은 비활성화합니다. 아래 최소 목록으로 재정의됩니다.",
+                    "link": "https://Quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "위의 최소 구매자",
+                    "placeholder": "위의 최소 구매자",
+                    "error": "위의 최소 구매자가 잘못되었습니다.",
+                    "tooltip": "최대 가격 인상 한도를 무시하기 위한 현재 가격보다 높은 최소 구매 주문 수입니다. -1은 비활성화합니다.",
+                    "link": "https://Quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
+                  },
+                  "remove_syndicate": {
+                    "label": "신디케이트 제거",
+                    "placeholder": "신디케이트 선택"
+                  }
+                },
+                "buttons": {
+                  "clear_tooltip": "항목 지우기",
+                  "import_tooltip": "수입품목",
+                  "edit_syndicates_label": "신디케이트 편집 {{count}}",
+                  "go_back_label": "돌아가기",
+                  "edit_standing_label": "편집 상태"
+                },
+                "datatable": {
+                  "columns": {
+                    "name": "이름",
+                    "standing": "총 순위",
+                    "actions": {
+                      "buttons": {
+                        "ignore_standing_tooltip_enabled": "서 있는 것을 무시하다",
+                        "ignore_standing_tooltip_disabled": "서있는 것을 무시하지 마십시오"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1553,7 +1735,43 @@
                 }
               },
               "buttons": {
-                "export_logs": "로그 내보내기"
+                "export_logs": "로그 내보내기",
+                "clean_notifications": "깨끗한 알림"
+              }
+            },
+            "wf_inventory": {
+              "title": "WF 인벤토리",
+              "fields": {
+                "source": {
+                  "label": "원천",
+                  "description": "인벤토리를 로드할 소스",
+                  "options": {
+                    "none": "없음",
+                    "profile": "윤곽",
+                    "alecaframe": "알레카프레임",
+                    "file": "파일"
+                  }
+                },
+                "player_id": {
+                  "label": "플레이어 ID",
+                  "placeholder": "워프레임 계정 플레이어 ID",
+                  "tooltip": "api.warframe.com에서 프로필을 가져오는 데 사용되는 워프레임 계정 ID"
+                },
+                "path": {
+                  "label": "길",
+                  "placeholder": "AlecaFrame lastData.dat 파일의 경로",
+                  "tooltip": "기본 AlecaFrame 데이터 파일 경로를 사용하려면 비워 두세요."
+                },
+                "file_path": {
+                  "label": "파일 경로",
+                  "placeholder": "JSON 인벤토리 파일 경로",
+                  "tooltip": "lastData/InventoryJson 형식의 일반 JSON 인벤토리 파일 경로입니다. 파일이 변경되면 감시하고 다시 로드합니다."
+                }
+              },
+              "buttons": {
+                "update": "재고 새로 고침",
+                "update_success": "인벤토리가 업데이트되었습니다.",
+                "update_error": "인벤토리를 업데이트하지 못했습니다."
               }
             }
           }
@@ -1691,13 +1909,56 @@
           "edit": {
             "title": "편집하다",
             "fields": {
-              "bought": "구입 대상",
-              "minimum_price": "최소 가격",
-              "maximum_price": "최대 가격",
-              "owned": "현재 소유",
-              "quantity": "수량",
-              "minimum_sma": "최소 SMA",
-              "minimum_profit": "최소 이익"
+              "bought": {
+                "label": "구입 대상",
+                "placeholder": "이 품목을 구입한 가격을 입력하세요.",
+                "description": "이 품목을 구입한 가격입니다."
+              },
+              "min_price": {
+                "label": "최소 가격",
+                "placeholder": "이 품목을 판매하려는 최소 가격을 입력하세요.",
+                "description": "이 품목을 판매하려는 최소 가격입니다."
+              },
+              "max_price": {
+                "label": "최대 가격",
+                "placeholder": "이 품목을 구매할 의향이 있는 최고 가격을 입력하세요.",
+                "description": "이 품목을 구매할 의사가 있는 최대 가격입니다."
+              },
+              "owned": {
+                "label": "현재 소유",
+                "placeholder": "현재 소유하고 있는 이 아이템의 번호를 입력하세요.",
+                "description": "현재 소유하고 있는 이 항목의 번호입니다."
+              },
+              "quantity": {
+                "label": "수량",
+                "placeholder": "관리하려는 품목의 수량을 입력하세요.",
+                "description": "관리하려는 이 품목의 수량입니다."
+              },
+              "min_sma": {
+                "label": "최소 SMA",
+                "placeholder": "이 품목을 판매할 때 고려할 최소 단순 이동 평균을 입력하세요.",
+                "description": "이 품목을 판매할 때 고려해야 할 최소 단순 이동 평균입니다."
+              },
+              "min_profit": {
+                "label": "최소 이익",
+                "placeholder": "이 상품을 판매할 때 얻고자 하는 최소 수익을 입력하세요.",
+                "description": "이 상품을 판매할 때 얻고자 하는 최소 수익입니다."
+              },
+              "syndicate": {
+                "label": "신디케이트",
+                "placeholder": "이 항목과 관련된 신디케이트를 입력하세요.",
+                "description": "이 항목과 관련된 신디케이트입니다."
+              },
+              "standing_cost": {
+                "label": "상임 비용",
+                "placeholder": "이 항목에 필요한 고정 비용을 입력하세요.",
+                "description": "이 항목에 필요한 스탠딩 비용입니다."
+              },
+              "is_bulk": {
+                "label": "대량",
+                "placeholder": "이 항목이 대량으로 관리되는지 여부를 나타냅니다.",
+                "description": "이 항목이 대량으로 관리되는지 여부를 나타냅니다."
+              }
             },
             "tooltips": {
               "minimum_price": "이 품목을 판매하려는 최소 가격입니다. 비활성화하려면 0으로 설정합니다.",
@@ -2024,10 +2285,11 @@
               "priority": "우선 사항",
               "buy_quantity": "수량 구매",
               "sell_quantity": "판매 수량",
-              "operation": "작업",
+              "operations": "운영",
               "actions": {
                 "title": "행위",
                 "buttons": {
+                  "edit_tooltip": "디버깅 라이브 항목 항목 편집",
                   "delete_tooltip": "디버깅 라이브 항목 항목 삭제"
                 }
               }
@@ -2108,6 +2370,7 @@
         },
         "riven": {
           "title": "리븐",
+          "predicted_tooltip": "가격 예측 모델을 사용하여 가격이 설정되었습니다.",
           "datatable": {
             "columns": {
               "attributes": "속성",
@@ -2117,6 +2380,18 @@
         },
         "wish_list": {
           "title": "위시리스트"
+        },
+        "syndicate": {
+          "title": "신디케이트 🌻",
+          "buttons": {
+            "import_items_tooltip": "신디케이트 아이템 가져오기"
+          },
+          "datatable": {
+            "columns": {
+              "syndicate_name": "신디케이트",
+              "standing_cost": "상임 비용"
+            }
+          }
         }
       }
     },
@@ -2195,6 +2470,17 @@
           "date_range_label": "기간",
           "date_range_description": "거래를 필터링할 날짜 범위",
           "date_range_placeholder": "기간 선택",
+          "view": {
+            "list": "목록",
+            "chart": "차트"
+          },
+          "chart": {
+            "revenue": "수익",
+            "expenses": "경비",
+            "amount": "양",
+            "cumulative_profit": "누적 이익",
+            "no_data": "선택한 필터에 대한 거래가 없습니다."
+          },
           "prompts": {
             "update_title": "거래 업데이트"
           },
@@ -2521,6 +2807,8 @@
             "footer_left": "{{rank}}/8 <polarity/>",
             "footer_right": "씨: {{mastery}}",
             "footer_center": "<stock/>",
+            "get_price": "견적 가격",
+            "price_unavailable": "가격 확인 불가",
             "stock_status": {
               "found": "인벤토리에서 발견됨",
               "not_found": "인벤토리에서 찾을 수 없습니다."

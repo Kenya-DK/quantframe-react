@@ -15,6 +15,16 @@
   ],
   "common": {
     "not_found": "Non trovato",
+    "date_range": {
+      "label": "Intervallo di date",
+      "options": {
+        "7": "Ultimi 7 giorni",
+        "30": "Ultimi 30 giorni",
+        "90": "Ultimi 90 giorni",
+        "365": "Ultimi 365 giorni",
+        "all": "Tutto il tempo"
+      }
+    },
     "buttons": {
       "save": {
         "label": "Salva"
@@ -27,6 +37,12 @@
       }
     },
     "notifications": {
+      "app_error": {
+        "error": {
+          "title": "Errore dell'applicazione",
+          "message": "{{message}}."
+        }
+      },
       "copy_to_clipboard": {
         "title": "Copiato negli Appunti",
         "message": "{{message}} è stato copiato negli appunti."
@@ -169,6 +185,54 @@
         "success": {
           "title": "Vendere azioni di successo",
           "message": "L'articolo in stock {{name}} è stato venduto con successo."
+        }
+      },
+      "import_syndicate_items": {
+        "error": {
+          "title": "Errore nell'importazione degli elementi del sindacato",
+          "message": "Si è verificato un errore durante il tentativo di importare elementi del sindacato."
+        },
+        "success": {
+          "title": "Importazione di elementi del sindacato riuscita",
+          "message": "Gli elementi del sindacato {{count}} sono stati importati con successo."
+        }
+      },
+      "update_syndicate_item": {
+        "error": {
+          "title": "Errore di aggiornamento dell'articolo del sindacato",
+          "title_multiple": "Errore di aggiornamento dell'articolo del sindacato",
+          "message": "Si è verificato un errore durante il tentativo di aggiornare l'elemento del sindacato.",
+          "message_multiple": "Si è verificato un errore durante il tentativo di aggiornare più elementi del sindacato."
+        },
+        "success": {
+          "title": "Aggiornamento dell'elemento syndicate riuscito",
+          "title_multiple": "Aggiornamento dell'elemento syndicate riuscito",
+          "message": "L'elemento del sindacato {{name}} è stato aggiornato con successo.",
+          "message_multiple": "Gli elementi del sindacato {{count}} sono stati aggiornati con successo."
+        }
+      },
+      "delete_syndicate_item": {
+        "error": {
+          "title": "Errore Elimina elemento syndicate",
+          "title_multiple": "Errore Elimina elemento syndicate",
+          "message": "Si è verificato un errore durante il tentativo di eliminare l'elemento del syndicate.",
+          "message_multiple": "Si è verificato un errore durante il tentativo di eliminare più elementi del sindacato."
+        },
+        "success": {
+          "title": "Eliminazione dell'elemento syndicate riuscita",
+          "title_multiple": "Eliminazione dell'elemento syndicate riuscita",
+          "message": "L'elemento del sindacato {{name}} è stato eliminato con successo.",
+          "message_multiple": "Gli elementi del sindacato {{count}} sono stati eliminati con successo."
+        }
+      },
+      "sell_syndicate_item": {
+        "error": {
+          "title": "Errore articolo del sindacato di vendita",
+          "message": "Si è verificato un errore durante il tentativo di vendere l'oggetto del sindacato."
+        },
+        "success": {
+          "title": "Vendi il successo degli articoli del sindacato",
+          "message": "L'oggetto del sindacato {{name}} è stato venduto con successo."
         }
       },
       "create_wish_list": {
@@ -585,6 +649,8 @@
       "order_limit": "Limite dell'ordine",
       "overpriced": "Troppo caro",
       "underpriced": "Sottoprezzo",
+      "max_price_drop": "Riduzione massima del prezzo",
+      "insufficient_standing": "Posizione insufficiente",
       "details": {
         "pending": "In attesa di essere elaborato",
         "live": "In diretta sul mercato Warframe",
@@ -595,7 +661,9 @@
         "sma_limit": "È limitato dalla SMA",
         "order_limit": "È limitato dal limite dell'ordine",
         "overpriced": "È troppo caro",
-        "underpriced": "È sottoprezzo"
+        "underpriced": "È sottoprezzo",
+        "max_price_drop": "Ha un calo di prezzo massimo",
+        "insufficient_standing": "Posizione insufficiente per acquistare questo articolo"
       }
     },
     "stock_mode": {
@@ -606,7 +674,8 @@
     "trade_mode": {
       "buy": "Acquistare",
       "sell": "Vendere",
-      "wishlist": "Lista dei desideri"
+      "wishlist": "Lista dei desideri",
+      "syndicate": "Sindacato"
     },
     "user_status": {
       "online": "In linea",
@@ -619,6 +688,10 @@
       "warning": "Avvertimento",
       "error": "Errore",
       "success": "Successo"
+    },
+    "cooldown": {
+      "order_same_price": "Stesso prezzo di recupero",
+      "order_price_change": "Recupero variazione prezzo"
     }
   },
   "context": {
@@ -1120,6 +1193,12 @@
         "buttons": {
           "add": {
             "tooltip": "Aggiungi la voce di debug dell'elemento attivo"
+          },
+          "edit": {
+            "tooltip": "Aggiorna la voce dell'elemento attivo di debug"
+          },
+          "cancel": {
+            "tooltip": "Annulla la modifica"
           }
         }
       },
@@ -1225,12 +1304,14 @@
           "email": {
             "label": "E-mail",
             "placeholder": "E-mail",
-            "error": "E-mail non valida"
+            "error": "E-mail non valida",
+            "required": "L'e-mail è obbligatoria"
           },
           "password": {
             "label": "Password",
             "placeholder": "Password",
-            "error": "La password deve includere almeno 6 caratteri"
+            "error": "La password deve includere almeno 6 caratteri",
+            "required": "È richiesta la password"
           }
         },
         "buttons": {
@@ -1294,7 +1375,8 @@
                   "description": {
                     "all": "Passerò attraverso tutto",
                     "riven": "Passerà solo attraverso i rivens",
-                    "item": "Esaminerà solo gli elementi"
+                    "item": "Esaminerà solo gli elementi",
+                    "syndicate": "Esaminerà solo gli elementi del sindacato"
                   },
                   "placeholder": "Modalità scorta",
                   "error": "Modalità stock non valida"
@@ -1387,7 +1469,7 @@
                     "label": "Quantità per operazione",
                     "placeholder": "Quantità per operazione",
                     "error": "Quantità non valida per operazione",
-                    "tooltip": "La quantità di beni da scambiare per transazione: NOTA: questo è valido solo per alcuni oggetti come gli arcani",
+                    "tooltip": "La quantità di beni da scambiare per transazione",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#quantity-per-trade"
                   },
                   "max_stock_quantity": {
@@ -1397,9 +1479,19 @@
                     "tooltip": "Quantità massima di un articolo da avere in magazzino prima di interrompere la creazione dell'ordine WTB. Impostare su -1 per disabilitare questa funzione.",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-stock-quantity"
                   },
-                  "wts": {
-                    "title": "WTS",
-                    "fields": {}
+                  "max_price_drop": {
+                    "label": "Aumento massimo del prezzo",
+                    "placeholder": "Aumento massimo del prezzo",
+                    "error": "Aumento del prezzo massimo non valido",
+                    "tooltip": "Aumento massimo del platino da seguire sugli ordini di acquisto. Limita l'aumento del prezzo di acquisto in un ciclo. -1 per disabilitare. Overridden by Min Listings Below.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "Acquirenti minimi sopra",
+                    "placeholder": "Acquirenti minimi sopra",
+                    "error": "Numero minimo di acquirenti non validi sopra",
+                    "tooltip": "Numero minimo di ordini di acquisto superiori al prezzo corrente per ignorare il limite massimo di aumento del prezzo. -1 per disabilitare.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
                   }
                 }
               },
@@ -1419,6 +1511,27 @@
                     "error": "Profitto minimo non valido",
                     "tooltip": "Profitto minimo da considerare per il trading",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit"
+                  },
+                  "min_profit_percentage": {
+                    "label": "Percentuale di profitto minima (%)",
+                    "placeholder": "Percentuale di profitto minima",
+                    "error": "Percentuale di profitto minimo non valida",
+                    "tooltip": "Profitto minimo in percentuale del prezzo di acquisto. Sia questo che il profitto minimo vengono applicati. Impostare su -1 per disabilitare.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit-percentage"
+                  },
+                  "max_price_drop": {
+                    "label": "Riduzione massima del prezzo",
+                    "placeholder": "Riduzione massima del prezzo",
+                    "error": "Riduzione del prezzo massimo non valida",
+                    "tooltip": "Caduta massima di platino da seguire automaticamente. -1 per disabilitare. Quando disabilitato, il prezzo seguirà sempre l'elenco più basso a meno che non venga sovrascritto dagli elenchi minimi di seguito.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#max-price-drop"
+                  },
+                  "min_listings_below": {
+                    "label": "Elenchi minimi di seguito",
+                    "placeholder": "Elenchi minimi di seguito",
+                    "error": "Elenchi minimi non validi di seguito",
+                    "tooltip": "Numero minimo di inserzioni al di sotto del tuo prezzo per ignorare il limite massimo di riduzione del prezzo. -1 per disabilitare. Esempio: 3 significa seguire solo quando 4+ venditori sono sotto di te.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-listings-below"
                   }
                 }
               },
@@ -1463,6 +1576,75 @@
                   "error": "Intervallo di aggiornamento non valido",
                   "tooltip": "Intervallo per l'aggiornamento delle operazioni lacerate",
                   "link": "https://quantframe.app/features/live-trading/settings/riven/wts#update-interval"
+                },
+                "use_predict": {
+                  "label": "Utilizza la previsione dei prezzi",
+                  "tooltip": "Utilizza il modello di previsione del prezzo diviso per impostare il prezzo di quotazione anziché la media dell'asta in tempo reale.",
+                  "link": "https://quantframe.app/features/live-trading/settings/riven/wts#use-predict"
+                }
+              }
+            },
+            "syndicate": {
+              "title": "Sindacato 👑",
+              "wts": {
+                "title": "WTS",
+                "add_syndicate_prompt": {
+                  "title": "Aggiungi/Modifica sindacato",
+                  "syndicate_label": "Sindacato",
+                  "syndicate_placeholder": "Seleziona sindacato",
+                  "standing_label": "In piedi",
+                  "standing_placeholder": "Entra in piedi",
+                  "add_syndicate_label": "Aggiungi/Modifica sindacato"
+                },
+                "fields": {
+                  "syndicates": {
+                    "label": "Sindacati",
+                    "placeholder": "Sindacati"
+                  },
+                  "volume_threshold": {
+                    "label": "Soglia del volume",
+                    "placeholder": "Soglia del volume",
+                    "error": "Soglia di volume non valida",
+                    "tooltip": "Soglia di volume minimo da considerare per il trading",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#volume-threshold"
+                  },
+                  "max_price_drop": {
+                    "label": "Aumento massimo del prezzo",
+                    "placeholder": "Aumento massimo del prezzo",
+                    "error": "Aumento del prezzo massimo non valido",
+                    "tooltip": "Aumento massimo del platino da seguire sugli ordini di acquisto. Limita l'aumento del prezzo di acquisto in un ciclo. -1 per disabilitare. Sostituito dagli elenchi minimi riportati di seguito.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "Acquirenti minimi sopra",
+                    "placeholder": "Acquirenti minimi sopra",
+                    "error": "Numero minimo di acquirenti non validi sopra",
+                    "tooltip": "Numero minimo di ordini di acquisto superiori al prezzo corrente per ignorare il limite massimo di aumento del prezzo. -1 per disabilitare.",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
+                  },
+                  "remove_syndicate": {
+                    "label": "Rimuovere il sindacato",
+                    "placeholder": "Seleziona sindacato"
+                  }
+                },
+                "buttons": {
+                  "clear_tooltip": "Cancella elementi",
+                  "import_tooltip": "Importa articoli",
+                  "edit_syndicates_label": "Modifica sindacati {{count}}",
+                  "go_back_label": "Torna indietro",
+                  "edit_standing_label": "Modifica In piedi"
+                },
+                "datatable": {
+                  "columns": {
+                    "name": "Nome",
+                    "standing": "Posizione totale",
+                    "actions": {
+                      "buttons": {
+                        "ignore_standing_tooltip_enabled": "Ignora la posizione in piedi",
+                        "ignore_standing_tooltip_disabled": "Non ignorare la posizione in piedi"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1553,7 +1735,43 @@
                 }
               },
               "buttons": {
-                "export_logs": "Esporta registro"
+                "export_logs": "Esporta registro",
+                "clean_notifications": "Notifiche pulite"
+              }
+            },
+            "wf_inventory": {
+              "title": "Inventario del WF",
+              "fields": {
+                "source": {
+                  "label": "Fonte",
+                  "description": "Da quale fonte caricare l'inventario",
+                  "options": {
+                    "none": "Nessuno",
+                    "profile": "Profilo",
+                    "alecaframe": "Alecaframe",
+                    "file": "File"
+                  }
+                },
+                "player_id": {
+                  "label": "ID del giocatore",
+                  "placeholder": "ID giocatore dell'account Warframe",
+                  "tooltip": "Il tuo ID account Warframe utilizzato per recuperare il profilo da api.warframe.com"
+                },
+                "path": {
+                  "label": "Sentiero",
+                  "placeholder": "Percorso del file AlecaFrame lastData.dat",
+                  "tooltip": "Lascia vuoto per utilizzare il percorso predefinito del file di dati AlecaFrame"
+                },
+                "file_path": {
+                  "label": "Percorso file",
+                  "placeholder": "Percorso di un file di inventario JSON",
+                  "tooltip": "Percorso di un file di inventario JSON semplice nel formato lastData/InventoryJson. Il file viene guardato e ricaricato quando cambia."
+                }
+              },
+              "buttons": {
+                "update": "Aggiorna inventario",
+                "update_success": "Inventario aggiornato",
+                "update_error": "Impossibile aggiornare l'inventario"
               }
             }
           }
@@ -1691,13 +1909,56 @@
           "edit": {
             "title": "Modificare",
             "fields": {
-              "bought": "Comprato per",
-              "minimum_price": "Prezzo minimo",
-              "maximum_price": "Prezzo massimo",
-              "owned": "Attualmente di proprietà",
-              "quantity": "Quantità",
-              "minimum_sma": "SMA minimo",
-              "minimum_profit": "Profitto minimo"
+              "bought": {
+                "label": "Comprato per",
+                "placeholder": "Inserisci il prezzo per cui hai acquistato questo articolo.",
+                "description": "Il prezzo per cui hai acquistato questo articolo."
+              },
+              "min_price": {
+                "label": "Prezzo minimo",
+                "placeholder": "Inserisci il prezzo minimo al quale sei disposto a vendere questo articolo.",
+                "description": "Il prezzo minimo al quale sei disposto a vendere questo articolo."
+              },
+              "max_price": {
+                "label": "Prezzo massimo",
+                "placeholder": "Inserisci il prezzo massimo al quale sei disposto ad acquistare questo articolo.",
+                "description": "Il prezzo massimo a cui sei disposto ad acquistare questo articolo."
+              },
+              "owned": {
+                "label": "Attualmente di proprietà",
+                "placeholder": "Inserisci il numero di questo articolo che possiedi attualmente.",
+                "description": "Il numero di questo articolo che possiedi attualmente."
+              },
+              "quantity": {
+                "label": "Quantità",
+                "placeholder": "Inserisci la quantità di questo articolo che desideri gestire.",
+                "description": "La quantità di questo articolo che desideri gestire."
+              },
+              "min_sma": {
+                "label": "SMA minimo",
+                "placeholder": "Inserisci la media mobile semplice minima da considerare per la vendita di questo articolo.",
+                "description": "La media mobile semplice minima da considerare per la vendita di questo articolo."
+              },
+              "min_profit": {
+                "label": "Profitto minimo",
+                "placeholder": "Inserisci il profitto minimo che desideri ottenere dalla vendita di questo articolo.",
+                "description": "Il profitto minimo che desideri ottenere vendendo questo articolo."
+              },
+              "syndicate": {
+                "label": "Sindacato",
+                "placeholder": "Inserisci il sindacato associato a questo articolo.",
+                "description": "Il sindacato associato a questo elemento."
+              },
+              "standing_cost": {
+                "label": "Costo permanente",
+                "placeholder": "Inserisci il costo permanente richiesto per questo articolo.",
+                "description": "Il costo permanente richiesto per questo articolo."
+              },
+              "is_bulk": {
+                "label": "È sfuso",
+                "placeholder": "Indica se questo articolo è gestito in blocco.",
+                "description": "Indica se questo elemento è gestito in blocco."
+              }
             },
             "tooltips": {
               "minimum_price": "Il prezzo minimo a cui sei disposto a vendere questo articolo. Impostare su 0 per disabilitare.",
@@ -2024,10 +2285,11 @@
               "priority": "Priorità",
               "buy_quantity": "Acquista quantità",
               "sell_quantity": "Vendi quantità",
-              "operation": "Operazione",
+              "operations": "Operazioni",
               "actions": {
                 "title": "Azioni",
                 "buttons": {
+                  "edit_tooltip": "Modifica voce di elemento attivo di debug",
                   "delete_tooltip": "Elimina la voce dell'elemento attivo di debug"
                 }
               }
@@ -2108,6 +2370,7 @@
         },
         "riven": {
           "title": "Riven",
+          "predicted_tooltip": "Il prezzo è stato fissato utilizzando il modello di previsione del prezzo",
           "datatable": {
             "columns": {
               "attributes": "Attributi",
@@ -2117,6 +2380,18 @@
         },
         "wish_list": {
           "title": "Lista dei desideri"
+        },
+        "syndicate": {
+          "title": "Sindacato 👑",
+          "buttons": {
+            "import_items_tooltip": "Importa elementi del sindacato"
+          },
+          "datatable": {
+            "columns": {
+              "syndicate_name": "Sindacato",
+              "standing_cost": "Costo permanente"
+            }
+          }
         }
       }
     },
@@ -2195,6 +2470,17 @@
           "date_range_label": "Intervallo di date",
           "date_range_description": "Intervallo di date per filtrare le transazioni",
           "date_range_placeholder": "Seleziona l'intervallo di date",
+          "view": {
+            "list": "Lista",
+            "chart": "Grafico"
+          },
+          "chart": {
+            "revenue": "Reddito",
+            "expenses": "Spese",
+            "amount": "Quantità",
+            "cumulative_profit": "Profitto cumulativo",
+            "no_data": "Nessuna transazione trovata per i filtri selezionati"
+          },
           "prompts": {
             "update_title": "Aggiorna transazione"
           },
@@ -2521,6 +2807,8 @@
             "footer_left": "{{rank}}/8 <polarity/>",
             "footer_right": "SIGNOR: {{mastery}}",
             "footer_center": "<stock/>",
+            "get_price": "Prezzo stimato",
+            "price_unavailable": "Prezzo non disponibile",
             "stock_status": {
               "found": "Trovato nell'inventario",
               "not_found": "Non trovato nell'inventario"

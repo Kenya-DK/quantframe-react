@@ -15,6 +15,16 @@
   ],
   "common": {
     "not_found": "未找到",
+    "date_range": {
+      "label": "日期范围",
+      "options": {
+        "7": "过去 7 天",
+        "30": "过去 30 天",
+        "90": "过去 90 天",
+        "365": "过去 365 天",
+        "all": "所有时间"
+      }
+    },
     "buttons": {
       "save": {
         "label": "节省"
@@ -27,6 +37,12 @@
       }
     },
     "notifications": {
+      "app_error": {
+        "error": {
+          "title": "应用程序错误",
+          "message": "{{message}}。"
+        }
+      },
       "copy_to_clipboard": {
         "title": "已复制到剪贴板",
         "message": "{{message}} 已复制到剪贴板。"
@@ -169,6 +185,54 @@
         "success": {
           "title": "卖出股票成功",
           "message": "库存商品 {{name}} 已成功出售。"
+        }
+      },
+      "import_syndicate_items": {
+        "error": {
+          "title": "导入联合项目错误",
+          "message": "尝试导入联合项目时发生错误。"
+        },
+        "success": {
+          "title": "导入辛迪加物品成功",
+          "message": "{{count}} 集团物品已成功导入。"
+        }
+      },
+      "update_syndicate_item": {
+        "error": {
+          "title": "更新集团项目错误",
+          "title_multiple": "更新集团项目错误",
+          "message": "尝试更新联合项目时发生错误。",
+          "message_multiple": "尝试更新多个联合项目时出错。"
+        },
+        "success": {
+          "title": "更新辛迪加物品成功",
+          "title_multiple": "更新辛迪加物品成功",
+          "message": "辛迪加项目 {{name}} 已成功更新。",
+          "message_multiple": "{{count}} 辛迪加项目已成功更新。"
+        }
+      },
+      "delete_syndicate_item": {
+        "error": {
+          "title": "删除集团项目错误",
+          "title_multiple": "删除集团项目错误",
+          "message": "尝试删除联合项目时出错。",
+          "message_multiple": "尝试删除多个联合项目时出错。"
+        },
+        "success": {
+          "title": "删除集团物品成功",
+          "title_multiple": "删除集团物品成功",
+          "message": "辛迪加项目 {{name}} 已成功删除。",
+          "message_multiple": "{{count}} 辛迪加项目已成功删除。"
+        }
+      },
+      "sell_syndicate_item": {
+        "error": {
+          "title": "销售集团项目错误",
+          "message": "尝试出售集团物品时发生错误。"
+        },
+        "success": {
+          "title": "销售集团物品成功",
+          "message": "辛迪加物品 {{name}} 已成功出售。"
         }
       },
       "create_wish_list": {
@@ -585,6 +649,8 @@
       "order_limit": "订单限制",
       "overpriced": "价格过高",
       "underpriced": "价格过低",
+      "max_price_drop": "最大降价",
+      "insufficient_standing": "站立不足",
       "details": {
         "pending": "等待处理",
         "live": "在 Warframe 市场上直播",
@@ -595,7 +661,9 @@
         "sma_limit": "受 SMA 限制",
         "order_limit": "受订单限制",
         "overpriced": "价格过高",
-        "underpriced": "价格被低估"
+        "underpriced": "价格被低估",
+        "max_price_drop": "有最大降价",
+        "insufficient_standing": "信誉不足，无法购买该商品"
       }
     },
     "stock_mode": {
@@ -606,7 +674,8 @@
     "trade_mode": {
       "buy": "买",
       "sell": "卖",
-      "wishlist": "愿望清单"
+      "wishlist": "愿望清单",
+      "syndicate": "辛迪加"
     },
     "user_status": {
       "online": "在线的",
@@ -619,6 +688,10 @@
       "warning": "警告",
       "error": "错误",
       "success": "成功"
+    },
+    "cooldown": {
+      "order_same_price": "同价冷却",
+      "order_price_change": "价格变动冷却时间"
     }
   },
   "context": {
@@ -1120,6 +1193,12 @@
         "buttons": {
           "add": {
             "tooltip": "添加调试实时项条目"
+          },
+          "edit": {
+            "tooltip": "更新调试实时项目条目"
+          },
+          "cancel": {
+            "tooltip": "取消编辑"
           }
         }
       },
@@ -1225,12 +1304,14 @@
           "email": {
             "label": "电子邮件",
             "placeholder": "电子邮件",
-            "error": "电子邮件无效"
+            "error": "电子邮件无效",
+            "required": "电子邮件为必填项"
           },
           "password": {
             "label": "密码",
             "placeholder": "密码",
-            "error": "密码必须包含至少 6 个字符"
+            "error": "密码必须包含至少 6 个字符",
+            "required": "需要密码"
           }
         },
         "buttons": {
@@ -1294,7 +1375,8 @@
                   "description": {
                     "all": "会经历一切",
                     "riven": "只会穿过裂痕",
-                    "item": "将仅遍历项目"
+                    "item": "将仅遍历项目",
+                    "syndicate": "只会浏览辛迪加项目"
                   },
                   "placeholder": "库存模式",
                   "error": "库存模式无效"
@@ -1387,7 +1469,7 @@
                     "label": "每笔交易数量",
                     "placeholder": "每笔交易数量",
                     "error": "每笔交易数量无效",
-                    "tooltip": "每笔交易的商品数量：注意，这仅对某些物品有效，例如奥术",
+                    "tooltip": "每笔交易的交易商品数量",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#quantity-per-trade"
                   },
                   "max_stock_quantity": {
@@ -1397,9 +1479,19 @@
                     "tooltip": "停止 WTB 订单创建之前库存商品的最大数量。设置为 -1 可禁用此功能。",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-stock-quantity"
                   },
-                  "wts": {
-                    "title": "世界贸易组织",
-                    "fields": {}
+                  "max_price_drop": {
+                    "label": "最高价格上涨",
+                    "placeholder": "最高价格上涨",
+                    "error": "最高提价无效",
+                    "tooltip": "购买订单后的最大铂金增量。限制您的购买价格在一个周期内可以上涨的幅度。 -1 禁用。被下面的最小列表覆盖。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "最少买家数以上",
+                    "placeholder": "最少买家数以上",
+                    "error": "上述最低购买者数无效",
+                    "tooltip": "高于当前价格的最小买单数量可以覆盖最高价格上涨限制。 -1 禁用。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
                   }
                 }
               },
@@ -1419,6 +1511,27 @@
                     "error": "最低利润无效",
                     "tooltip": "交易时考虑的最低利润",
                     "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit"
+                  },
+                  "min_profit_percentage": {
+                    "label": "最低利润百分比（%）",
+                    "placeholder": "最低利润百分比",
+                    "error": "最低利润百分比无效",
+                    "tooltip": "最低利润占购买价格的百分比。该规定和最低利润均被强制执行。设置为 -1 以禁用。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-profit-percentage"
+                  },
+                  "max_price_drop": {
+                    "label": "最大降价",
+                    "placeholder": "最大降价",
+                    "error": "最高降价无效",
+                    "tooltip": "自动跟随最大铂金下降。 -1 禁用。禁用后，价格将始终遵循最低列表，除非被下面的最低列表覆盖。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#max-price-drop"
+                  },
+                  "min_listings_below": {
+                    "label": "以下最少清单",
+                    "placeholder": "以下最少清单",
+                    "error": "下面的最少列表无效",
+                    "tooltip": "低于您的价格的最小列表数量可以覆盖最大价格下降限制。 -1 禁用。示例：3 表示仅当 4 个以上卖家低于您时才跟进。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#min-listings-below"
                   }
                 }
               },
@@ -1463,6 +1576,75 @@
                   "error": "更新间隔无效",
                   "tooltip": "更新裂痕交易的时间间隔",
                   "link": "https://quantframe.app/features/live-trading/settings/riven/wts#update-interval"
+                },
+                "use_predict": {
+                  "label": "使用价格预测",
+                  "tooltip": "使用裂痕价格预测模型来设置挂牌价格，而不是现场拍卖的平均价格。",
+                  "link": "https://quantframe.app/features/live-trading/settings/riven/wts#use-predict"
+                }
+              }
+            },
+            "syndicate": {
+              "title": "辛迪加👑",
+              "wts": {
+                "title": "世界贸易组织",
+                "add_syndicate_prompt": {
+                  "title": "添加/编辑集团",
+                  "syndicate_label": "辛迪加",
+                  "syndicate_placeholder": "选择辛迪加",
+                  "standing_label": "常设",
+                  "standing_placeholder": "输入站立",
+                  "add_syndicate_label": "添加/编辑集团"
+                },
+                "fields": {
+                  "syndicates": {
+                    "label": "辛迪加",
+                    "placeholder": "辛迪加"
+                  },
+                  "volume_threshold": {
+                    "label": "音量阈值",
+                    "placeholder": "音量阈值",
+                    "error": "音量阈值无效",
+                    "tooltip": "交易时考虑的最低交易量阈值",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wts#volume-threshold"
+                  },
+                  "max_price_drop": {
+                    "label": "最高价格上涨",
+                    "placeholder": "最高价格上涨",
+                    "error": "最高提价无效",
+                    "tooltip": "购买订单后的最大铂金增量。限制您的购买价格在一个周期内可以上涨的幅度。 -1 禁用。被下面的最小列表覆盖。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#max-price-increase"
+                  },
+                  "min_listings_below": {
+                    "label": "最少买家数以上",
+                    "placeholder": "最少买家数以上",
+                    "error": "上述最低购买者数无效",
+                    "tooltip": "高于当前价格的最小买单数量可以覆盖最高价格上涨限制。 -1 禁用。",
+                    "link": "https://quantframe.app/features/live-trading/settings/item/wtb#min-buyers-above"
+                  },
+                  "remove_syndicate": {
+                    "label": "删除辛迪加",
+                    "placeholder": "选择辛迪加"
+                  }
+                },
+                "buttons": {
+                  "clear_tooltip": "清除物品",
+                  "import_tooltip": "进口物品",
+                  "edit_syndicates_label": "编辑辛迪加 {{count}}",
+                  "go_back_label": "回去",
+                  "edit_standing_label": "编辑声望"
+                },
+                "datatable": {
+                  "columns": {
+                    "name": "姓名",
+                    "standing": "总排名",
+                    "actions": {
+                      "buttons": {
+                        "ignore_standing_tooltip_enabled": "忽略站立",
+                        "ignore_standing_tooltip_disabled": "不要忽视站立"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1553,7 +1735,43 @@
                 }
               },
               "buttons": {
-                "export_logs": "日志导出"
+                "export_logs": "日志导出",
+                "clean_notifications": "干净的通知"
+              }
+            },
+            "wf_inventory": {
+              "title": "WF库存",
+              "fields": {
+                "source": {
+                  "label": "来源",
+                  "description": "从哪个来源加载库存",
+                  "options": {
+                    "none": "没有任何",
+                    "profile": "轮廓",
+                    "alecaframe": "阿莱卡框架",
+                    "file": "文件"
+                  }
+                },
+                "player_id": {
+                  "label": "玩家ID",
+                  "placeholder": "Warframe 帐户玩家 ID",
+                  "tooltip": "您的 Warframe 帐户 ID 用于从 api.warframe.com 获取个人资料"
+                },
+                "path": {
+                  "label": "小路",
+                  "placeholder": "AlecaFrame lastData.dat 文件的路径",
+                  "tooltip": "留空以使用默认的 AlecaFrame 数据文件路径"
+                },
+                "file_path": {
+                  "label": "文件路径",
+                  "placeholder": "JSON 库存文件的路径",
+                  "tooltip": "lastData/InventoryJson 格式的纯 JSON 库存文件的路径。文件发生变化时会被监视并重新加载。"
+                }
+              },
+              "buttons": {
+                "update": "刷新库存",
+                "update_success": "库存已更新",
+                "update_error": "更新库存失败"
               }
             }
           }
@@ -1691,13 +1909,56 @@
           "edit": {
             "title": "编辑",
             "fields": {
-              "bought": "购买目的",
-              "minimum_price": "最低价格",
-              "maximum_price": "最高价格",
-              "owned": "目前拥有",
-              "quantity": "数量",
-              "minimum_sma": "最小SMA",
-              "minimum_profit": "最低利润"
+              "bought": {
+                "label": "购买目的",
+                "placeholder": "输入您购买该商品的价格。",
+                "description": "您购买该商品的价格。"
+              },
+              "min_price": {
+                "label": "最低价格",
+                "placeholder": "输入您愿意出售该商品的最低价格。",
+                "description": "您愿意出售该商品的最低价格。"
+              },
+              "max_price": {
+                "label": "最高价格",
+                "placeholder": "输入您愿意购买该商品的最高价格。",
+                "description": "您愿意购买该商品的最高价格。"
+              },
+              "owned": {
+                "label": "目前拥有",
+                "placeholder": "输入您当前拥有的该物品的编号。",
+                "description": "您当前拥有的该物品的数量。"
+              },
+              "quantity": {
+                "label": "数量",
+                "placeholder": "输入您要管理的该商品的数量。",
+                "description": "您要管理的该商品的数量。"
+              },
+              "min_sma": {
+                "label": "最小SMA",
+                "placeholder": "输入考虑销售该商品的最小简单移动平均线。",
+                "description": "销售该商品时考虑的最小简单移动平均线。"
+              },
+              "min_profit": {
+                "label": "最低利润",
+                "placeholder": "输入您希望在销售该商品时获得的最低利润。",
+                "description": "出售该商品时您想要赚取的最低利润。"
+              },
+              "syndicate": {
+                "label": "辛迪加",
+                "placeholder": "输入与该项目关联的辛迪加。",
+                "description": "与该项目关联的辛迪加。"
+              },
+              "standing_cost": {
+                "label": "常设成本",
+                "placeholder": "输入该项目所需的常设成本。",
+                "description": "该项目所需的常设成本。"
+              },
+              "is_bulk": {
+                "label": "是散装",
+                "placeholder": "指示该项目是否批量管理。",
+                "description": "指示该项目是否批量管理。"
+              }
             },
             "tooltips": {
               "minimum_price": "您愿意出售该商品的最低价格。设置为 0 以禁用。",
@@ -2024,10 +2285,11 @@
               "priority": "优先事项",
               "buy_quantity": "购买数量",
               "sell_quantity": "销售数量",
-              "operation": "手术",
+              "operations": "运营",
               "actions": {
                 "title": "行动",
                 "buttons": {
+                  "edit_tooltip": "编辑调试实时项目条目",
                   "delete_tooltip": "删除调试活动项条目"
                 }
               }
@@ -2108,6 +2370,7 @@
         },
         "riven": {
           "title": "锐文",
+          "predicted_tooltip": "使用价格预测模型设定价格",
           "datatable": {
             "columns": {
               "attributes": "属性",
@@ -2117,6 +2380,18 @@
         },
         "wish_list": {
           "title": "愿望清单"
+        },
+        "syndicate": {
+          "title": "辛迪加👑",
+          "buttons": {
+            "import_items_tooltip": "进口辛迪加物品"
+          },
+          "datatable": {
+            "columns": {
+              "syndicate_name": "辛迪加",
+              "standing_cost": "常设成本"
+            }
+          }
         }
       }
     },
@@ -2195,6 +2470,17 @@
           "date_range_label": "日期范围",
           "date_range_description": "过滤交易的日期范围",
           "date_range_placeholder": "选择日期范围",
+          "view": {
+            "list": "列表",
+            "chart": "图表"
+          },
+          "chart": {
+            "revenue": "收入",
+            "expenses": "开支",
+            "amount": "数量",
+            "cumulative_profit": "累计利润",
+            "no_data": "未找到所选过滤器的交易"
+          },
           "prompts": {
             "update_title": "更新交易"
           },
@@ -2521,6 +2807,8 @@
             "footer_left": "{{rank}}/8 <polarity/>",
             "footer_right": "先生：{{mastery}}",
             "footer_center": "<stock/>",
+            "get_price": "预估价格",
+            "price_unavailable": "价格不详",
             "stock_status": {
               "found": "在库存中找到",
               "not_found": "库存中未找到"
