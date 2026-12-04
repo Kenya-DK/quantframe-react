@@ -163,7 +163,9 @@ pub async fn handle_item_by_entity(
     // WFM sync
     // --------------------------------------------------
     if should_run_wfm(&flags, &operations) {
-        let status = handle_wfm_item(
+        // WFM sync must not abort the trade: the stock update already happened,
+        // and the transaction below must still be recorded even if WFM fails.
+        match handle_wfm_item(
             &item.wfm_id,
             &item.sub_type,
             item.quantity,
@@ -171,9 +173,13 @@ pub async fn handle_item_by_entity(
             OperationSet::new(),
         )
         .await
-        .map_err(|e| e.with_location(get_location!()).log(file))?;
-
-        operations.add(format!("WFMItem_{status}"));
+        {
+            Ok(status) => operations.add(format!("WFMItem_{status}")),
+            Err(e) => {
+                e.with_location(get_location!()).log(file);
+                operations.add("WFMItem_Failed");
+            }
+        }
     } else {
         operations.add("SkippedWFMCheck");
     }

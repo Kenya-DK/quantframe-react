@@ -193,9 +193,14 @@ pub async fn handle_wish_list_by_entity(
     }
 
     // --------------------------------------------------
-    // WFM sync
+    // WFM sync (non-fatal: transaction below must still be recorded)
     // --------------------------------------------------
-    sync_wfm(&item, order_type, &mut operations, file).await?;
+    match sync_wfm(&item, order_type, &mut operations, file).await {
+        Ok(()) => {}
+        Err(_e) => {
+            operations.add("WFMItem_Failed");
+        }
+    }
 
     // --------------------------------------------------
     // Transaction

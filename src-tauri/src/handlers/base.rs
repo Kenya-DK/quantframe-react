@@ -37,6 +37,14 @@ impl From<ItemEntity> for CreateWishListItem {
     }
 }
 
+/// Clamps the quantity to close so it never exceeds the order's remaining
+/// quantity. A trade can deliver more units than the order requested (e.g.
+/// bought 2 against a quantity-1 order); closing more than the order has would
+/// underflow `u32` inside `OrderList::close_order` and panic.
+pub fn clamp_close_quantity(order_quantity: u32, quantity: i64) -> u32 {
+    quantity.clamp(0, order_quantity as i64) as u32
+}
+
 // Handles Warframe Market order operations (close/delete/update)
 pub async fn handle_wfm_item(
     wfm_id: impl Into<String>,
@@ -80,7 +88,9 @@ pub async fn handle_wfm_item(
     };
 
     // ---- Compute new quantity ----
-    order.quantity = (order.quantity as i64 - quantity).max(0) as u32;
+    let order_quantity = order.quantity;
+    let close_quantity = clamp_close_quantity(order_quantity, quantity);
+    order.quantity = (order_quantity as i64 - close_quantity as i64).max(0) as u32;
 
     let reporting_enabled = app.settings.live_scraper.general.report_to_wfm;
     let should_close = reporting_enabled && !delete;
@@ -97,13 +107,13 @@ pub async fn handle_wfm_item(
     if should_close {
         app.wfm_client
             .order()
-            .close(&order.id, quantity as u32)
+            .close(&order.id, close_quantity)
             .await
             .map_err(|e| map_err("Close", "Failed to close WFM order", e))?;
 
         info(
             &format!("{component}:Close"),
-            &format!("Closed WFM order: {:?}, {:?}", order.id, quantity),
+            &format!("Closed WFM order: {:?}, {:?}", order.id, close_quantity),
             &log_options,
         );
 
@@ -204,5 +214,20 @@ pub async fn handle_transaction(
     match TransactionMutation::create(conn, &transaction, use_current_date).await {
         Ok(updated_item) => Ok(updated_item),
         Err(e) => return Err(e.with_location(get_location!()).log(file)),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::clamp_close_quantity;
+
+    // Issue #140: bought 2 against a quantity-1 order must not underflow.
+    #[test]
+    fn clamps_close_quantity_to_order_quantity() {
+        assert_eq!(clamp_close_quantity(1, 2), 1);
+        assert_eq!(clamp_close_quantity(5, 2), 2);
+        assert_eq!(clamp_close_quantity(5, 0), 0);
+        assert_eq!(clamp_close_quantity(0, 3), 0);
+        assert_eq!(clamp_close_quantity(3, -1), 0);
     }
 }
