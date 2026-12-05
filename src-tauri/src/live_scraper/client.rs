@@ -9,7 +9,7 @@ use crate::{
 use qf_api::enums::app_events::ApplicationEvent as EventType;
 use std::{
     sync::{
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicBool, AtomicU64, Ordering},
         Arc, Mutex, OnceLock,
     },
     time::{Duration, Instant},
@@ -21,6 +21,7 @@ pub struct LiveScraperState {
     pub is_running: Arc<AtomicBool>,
     pub just_started: Arc<AtomicBool>,
     started_at: Mutex<Option<Instant>>,
+    generation: Arc<AtomicU64>,
     item_module: OnceLock<Arc<ItemModule>>,
     riven_module: OnceLock<Arc<RivenModule>>,
 }
@@ -31,6 +32,7 @@ impl LiveScraperState {
             is_running: Arc::new(AtomicBool::new(false)),
             just_started: Arc::new(AtomicBool::new(true)),
             started_at: Mutex::new(None),
+            generation: Arc::new(AtomicU64::new(0)),
             item_module: OnceLock::new(),
             riven_module: OnceLock::new(),
         })
@@ -75,6 +77,9 @@ impl LiveScraperState {
         self.init_modules();
         let is_running = Arc::clone(&self.is_running);
         let just_started = Arc::clone(&self.just_started);
+        let generation = Arc::clone(&self.generation);
+        // Bumping on every start invalidates any loop left over from a previous run.
+        let my_generation = generation.fetch_add(1, Ordering::SeqCst) + 1;
         let this = self.clone();
         tauri::async_runtime::spawn({
             async move {
@@ -84,7 +89,10 @@ impl LiveScraperState {
                     .checked_sub(Duration::from_secs(riven_interval * 2))
                     .unwrap_or(Instant::now());
 
-                while is_running.load(Ordering::SeqCst) {
+                let mut riven_message_active = false;
+                while is_running.load(Ordering::SeqCst)
+                    && generation.load(Ordering::SeqCst) == my_generation
+                {
                     let app = states::app_state().expect("App state not initialized");
                     // let wfm_client = app.wfm_client;
                     // println!("{}", wfm_client.order().cache_orders());
@@ -139,7 +147,15 @@ impl LiveScraperState {
                                 UIEvent::SendLiveScraperMessage,
                                 json!({"i18nKey": "riven.cooldown", "values": json!({"seconds": (riven_interval - time_elapsed.as_secs())})})
                             );
+                            riven_message_active = true;
                         }
+                    } else if riven_message_active {
+                        // Rivens no longer included: retract the cooldown text so it does not linger on the UI.
+                        send_event!(
+                            UIEvent::SendLiveScraperMessage,
+                            json!({"i18nKey": "", "values": json!({})})
+                        );
+                        riven_message_active = false;
                     }
 
                     if matches!(
@@ -220,6 +236,11 @@ impl LiveScraperState {
         );
         *self.started_at.lock().unwrap() = None;
         self.is_running.store(false, Ordering::SeqCst);
+        // Drop any stale scraper message (e.g. "riven cooldown") so it does not linger after stopping.
+        send_event!(
+            UIEvent::SendLiveScraperMessage,
+            json!({"i18nKey": "", "values": json!({})})
+        );
     }
 
     pub fn is_running(&self) -> bool {
