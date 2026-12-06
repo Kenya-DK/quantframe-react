@@ -5,8 +5,8 @@ use crate::{
 };
 use entity::{enums::*, stock_riven::*};
 use service::{sea_orm::DatabaseConnection, StockRivenMutation, StockRivenQuery};
-use utils::SubType;
 use utils::{get_location, info, warning, Error, OperationSet};
+use utils::{LoggerOptions, SubType};
 use wf_market::enums::OrderType;
 
 // --------------------------------------------------
@@ -135,21 +135,21 @@ async fn delete_existing_auction(
         .cache_auctions()
         .get_by_uuid(&model.uuid)
     {
-        app.wfm_client
-            .auction()
-            .delete(&auction.id)
-            .await
-            .map_err(|e| {
-                Error::new(
-                    component,
-                    format!("Failed to delete Auction: {e}"),
-                    get_location!(),
-                )
-            })?;
-
-        operations.add("Auction_Deleted");
+        if let Err(e) = app.wfm_client.auction().delete(&auction.id).await {
+            warning(
+                component,
+                format!("Failed to delete associated WFM auction: {}", e),
+                &LoggerOptions::default(),
+            );
+            app.wfm_client
+                .auction()
+                .cache_auctions_mut()
+                .remove_by_id(&auction.id);
+            operations.add("Auction_Delete_Failed");
+        } else {
+            operations.add("Auction_Deleted");
+        }
     }
-
     Ok(())
 }
 
@@ -216,12 +216,14 @@ pub async fn handle_riven_by_model(
     // --------------------------------------------------
     match operation {
         OrderType::Sell => {
-            let status = handle_stock_riven_delete(conn, &model, &mut operations, component).await?;
+            let status =
+                handle_stock_riven_delete(conn, &model, &mut operations, component).await?;
             log(component, &model, &None, &status, flags, &operations);
         }
 
         OrderType::Buy => {
-            model = handle_stock_riven_create(conn, model, &mut operations, component, file).await?;
+            model =
+                handle_stock_riven_create(conn, model, &mut operations, component, file).await?;
             log(component, &model, &None, "Created", flags, &operations);
         }
     }

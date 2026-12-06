@@ -7,7 +7,10 @@ use entity::{
 };
 use qf_api::enums::ApplicationEvent;
 use service::StockRivenQuery;
-use utils::{filters_by, get_location, sorting::SortDirection, Error, OperationSet, Properties};
+use utils::{
+    filters_by, get_location, sorting::SortDirection, warning, Error, LoggerOptions, OperationSet,
+    Properties,
+};
 use wf_market::{enums::OrderType, types::Auction};
 
 use crate::{
@@ -354,55 +357,32 @@ pub async fn auction_delete_by_id(
 ) -> Result<(), Error> {
     let app = app.lock()?.clone();
 
-    let auction = app
-        .wfm_client
-        .auction()
-        .cache_auctions()
-        .get_by_id(&id)
-        .ok_or_else(|| {
-            track_event!(
-                ApplicationEvent::WFMAuctionDelete,
-                [
-                    ("success", "false".to_string()),
-                    ("error_type", "auction_not_found".to_string()),
-                ]
-            );
-
-            Error::new(
+    if let Some(auction) = app.wfm_client.auction().cache_auctions().get_by_id(&id) {
+        println!("Deleting auction with ID: {}", id);
+        if let Err(e) = app.wfm_client.auction().delete(&id).await {
+            warning(
                 "Command::AuctionDeleteById",
-                "Auction not found",
-                get_location!(),
-            )
-        })?;
-
-    app.wfm_client
-        .auction()
-        .delete(&auction.id)
-        .await
-        .map_err(|e| {
-            track_event!(
-                ApplicationEvent::WFMAuctionDelete,
-                [
-                    ("success", "false".to_string()),
-                    ("error_type", e.error_type().to_string()),
-                ]
+                format!("Failed to delete associated WFM auction: {}", e),
+                &LoggerOptions::default(),
             );
-
-            let err = Error::from_wfm(
-                "Command::AuctionDeleteById",
-                "Failed to delete auction",
-                e,
-                get_location!(),
-            );
-
-            err.log("auction_delete_by_id.log");
-            err
-        })?;
-
-    track_event!(
-        ApplicationEvent::WFMAuctionDelete,
-        [("success", "true".to_string())]
-    );
+            app.wfm_client
+                .auction()
+                .cache_auctions_mut()
+                .remove_by_id(&auction.id);
+            println!("Removed auction with ID: {}", auction.id);
+        } else {
+            println!("Successfully deleted auction with ID: {}", id);
+        }
+        track_event!(
+            ApplicationEvent::WFMAuctionDelete,
+            [("success", "true".to_string())]
+        );
+    } else {
+        track_event!(
+            ApplicationEvent::WFMAuctionDelete,
+            [("success", "false".to_string())]
+        );
+    }
 
     Ok(())
 }

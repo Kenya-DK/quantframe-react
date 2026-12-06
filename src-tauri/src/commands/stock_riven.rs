@@ -4,7 +4,7 @@ use entity::{dto::*, stock_riven::*};
 use qf_api::enums::app_events::ApplicationEvent as EventType;
 use service::{StockRivenMutation, StockRivenQuery};
 use tauri_plugin_dialog::DialogExt;
-use utils::{get_location, group_by, info, Error, LoggerOptions, OperationSet};
+use utils::{get_location, group_by, info, warning, Error, LoggerOptions, OperationSet};
 use wf_market::enums::OrderType;
 
 use crate::{
@@ -13,7 +13,6 @@ use crate::{
     handlers::{handle_riven, handle_riven_by_entity},
     helper, track_event,
     types::PermissionsFlags,
-    utils::ErrorFromExt,
     APP, DATABASE,
 };
 
@@ -104,10 +103,7 @@ pub async fn stock_riven_sell(
     .await
     {
         Ok((_, updated_item)) => {
-            track_event!(
-                EventType::StockRivenSell,
-                [("success", "true".to_string())]
-            );
+            track_event!(EventType::StockRivenSell, [("success", "true".to_string())]);
             return Ok(updated_item);
         }
         Err(e) => {
@@ -142,58 +138,37 @@ pub async fn stock_riven_delete(
                 ]
             );
             e.with_location(get_location!())
-        })?;
-    if item.is_none() {
-        let err = Error::new(
-            "Command::StockRivenDelete",
-            format!("Stock riven with ID {} not found", id),
-            get_location!(),
-        );
-        track_event!(
-            EventType::StockRivenDelete,
-            [
-                ("success", "false".to_string()),
-                ("error_type", "item_not_found".to_string()),
-            ]
-        );
-        return Err(err);
-    }
-    let item = item.unwrap();
+        })?
+        .ok_or_else(|| {
+            track_event!(
+                EventType::StockRivenDelete,
+                [
+                    ("success", "false".to_string()),
+                    ("error_type", "item_not_found".to_string()),
+                ]
+            );
 
-    match app
+            Error::new(
+                "Command::StockRivenDelete",
+                format!("Stock riven with ID {} not found", id),
+                get_location!(),
+            )
+        })?;
+
+    // Delete associated WFM auction if it exists.
+    if let Some(auction) = app
         .wfm_client
         .auction()
         .cache_auctions()
         .get_by_uuid(&item.uuid)
     {
-        Some(auction) => {
-            app.wfm_client
-                .auction()
-                .delete(&auction.id)
-                .await
-                .map_err(|e| {
-                    let error_type = e.error_type().to_string();
-                    let err = Error::from_wfm(
-                        "Command::StockRivenDelete",
-                        "Failed to delete auction associated with stock riven",
-                        e,
-                        get_location!(),
-                    );
-                    track_event!(
-                        EventType::StockRivenDelete,
-                        [
-                            ("success", "false".to_string()),
-                            ("error_type", error_type),
-                        ]
-                    );
-                    err
-                })?;
-        }
-        None => {}
-    }
-    match StockRivenMutation::delete(conn, id).await {
-        Ok(_) => {}
-        Err(e) => {
+        if let Err(e) = app.wfm_client.auction().delete(&auction.id).await {
+            warning(
+                "Command::StockRivenDelete",
+                format!("Failed to delete associated WFM auction: {}", e),
+                &LoggerOptions::default(),
+            );
+
             track_event!(
                 EventType::StockRivenDelete,
                 [
@@ -201,16 +176,36 @@ pub async fn stock_riven_delete(
                     ("error_type", "delete_failed".to_string()),
                 ]
             );
-            return Err(e.with_location(get_location!()));
         }
     }
+
+    // Delete local stock riven.
+    StockRivenMutation::delete(conn, id).await.map_err(|e| {
+        warning(
+            "Command::StockRivenDelete",
+            "Failed to delete stock riven",
+            &LoggerOptions::default(),
+        );
+
+        track_event!(
+            EventType::StockRivenDelete,
+            [
+                ("success", "false".to_string()),
+                ("error_type", "delete_failed".to_string()),
+            ]
+        );
+
+        e.with_location(get_location!())
+    })?;
 
     track_event!(
         EventType::StockRivenDelete,
         [("success", "true".to_string())]
     );
+
     Ok(item)
 }
+
 #[tauri::command]
 pub async fn stock_riven_update(input: UpdateStockRiven) -> Result<stock_riven::Model, Error> {
     let conn = DATABASE.get().unwrap();

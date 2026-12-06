@@ -9,6 +9,7 @@
 - 🛠️ Fixed an issue where the trading analytics will turn gray.
 - 🛠️ Fixed a panic (and missing purchase in transaction history) when an in-game trade delivered more items than the buy order requested, e.g. buying 2 copies against a quantity-1 order (#140). The WFM order close quantity is now clamped to the order's remaining quantity, and a failed WFM sync no longer aborts trade processing — the transaction is still recorded.
 - 🛠️ Fixed Portuguese (Brazil) not changing any UI text: `public/lang/pt.json` was missing, so selecting the language silently failed (#139). The file is now generated with all 1431 keys, and a new `scripts/validate-lang.mjs` checks every language in the selector against the source key count.
+- 🛠️ Fixed a crash when an offer/auction had already been removed from Warframe Market (e.g. by AlecaFrame) before QuantFrame could delete it (#95). Deleting a stock riven or auction no longer fails when the WFM auction is missing or already gone — the local cache entry is cleaned up and the operation continues.
 - 🛠️ Fixed the Live Scraper getting stuck on "Riven cooldown" when Stock Mode is set to Item (#133). The cooldown message is now retracted when rivens are excluded, counts down in the UI instead of freezing, and is cleared on stop. A stale scraper loop from a rapid stop→start no longer survives alongside the new one.
 
 ## Refactors
