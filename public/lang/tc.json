@@ -2326,6 +2326,7 @@
         "login": {
           "title": "登入錯誤",
           "TooManyRequests": "請求太多，請稍後重試",
+          "Forbidden": "您似乎被禁止存取此資源",
           "InvalidCredentials": "密碼無效",
           "InternalServerError": "目前無法登入，請稍後重試",
           "banned": "你被禁止了",

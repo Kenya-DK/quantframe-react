@@ -4472,6 +4472,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "es": {
@@ -8947,6 +8950,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "fr": {
@@ -13422,6 +13428,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "it": {
@@ -17897,6 +17906,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "ja": {
@@ -22372,6 +22384,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "ko": {
@@ -26847,6 +26862,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "pl": {
@@ -31322,6 +31340,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "pt": {
@@ -35797,6 +35818,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "ru": {
@@ -40272,6 +40296,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "tc": {
@@ -44747,6 +44774,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "th": {
@@ -49222,6 +49252,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "tr": {
@@ -53697,6 +53730,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "uk": {
@@ -58172,6 +58208,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   },
   "zh": {
@@ -62647,6 +62686,9 @@
     },
     "pages.wf_inventory.tabs.riven.riven_card.price_unavailable": {
       "hash": "6a9e657bba78dd439a0e1f0e291bb9d67eb56ebda13cc9b29a90c9d64d4fdb6d"
+    },
+    "pages.auth.errors.login.Forbidden": {
+      "hash": "cd0bcb1080bb7d9457794459417b971c214dbf4dd096a8616db56652a4413fd5"
     }
   }
 }

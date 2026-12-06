@@ -2326,6 +2326,7 @@
         "login": {
           "title": "Error de inicio de sesión",
           "TooManyRequests": "Demasiadas solicitudes. Vuelve a intentarlo más tarde.",
+          "Forbidden": "Parece que se te prohibió acceder a este recurso.",
           "InvalidCredentials": "Contraseña no válida",
           "InternalServerError": "El servicio de inicio de sesión no está disponible actualmente, inténtelo de nuevo más tarde",
           "banned": "estas prohibido",

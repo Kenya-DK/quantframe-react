@@ -2326,6 +2326,7 @@
         "login": {
           "title": "Giriş Hatası",
           "TooManyRequests": "Çok fazla istek var, lütfen daha sonra tekrar deneyin",
+          "Forbidden": "Bu kaynağa erişmenizin yasak olduğu anlaşılıyor",
           "InvalidCredentials": "Şifre geçersiz",
           "InternalServerError": "Giriş hizmeti şu anda kullanılamıyor, lütfen daha sonra tekrar deneyin",
           "banned": "Yasaklandın",

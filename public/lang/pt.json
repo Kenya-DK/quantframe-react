@@ -2326,6 +2326,7 @@
         "login": {
           "title": "Erro de login",
           "TooManyRequests": "Muitas solicitações, tente novamente mais tarde",
+          "Forbidden": "Parece que você foi proibido de acessar este recurso",
           "InvalidCredentials": "Senha inválida",
           "InternalServerError": "O serviço de login está indisponível no momento, tente novamente mais tarde",
           "banned": "Você está banido",

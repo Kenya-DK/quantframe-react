@@ -2326,6 +2326,7 @@
         "login": {
           "title": "Errore di accesso",
           "TooManyRequests": "Troppe richieste, riprova più tardi",
+          "Forbidden": "Sembra che ti sia stato vietato l'accesso a questa risorsa",
           "InvalidCredentials": "Password non valida",
           "InternalServerError": "Il servizio di accesso non è al momento disponibile, riprova più tardi",
           "banned": "Sei bannato",

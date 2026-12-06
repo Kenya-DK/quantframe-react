@@ -2326,6 +2326,7 @@
         "login": {
           "title": "ログインエラー",
           "TooManyRequests": "リクエストが多すぎます。後でもう一度お試しください",
+          "Forbidden": "このリソースへのアクセスが禁止されているようです",
           "InvalidCredentials": "パスワードが無効です",
           "InternalServerError": "ログイン サービスは現在利用できません。後でもう一度お試しください。",
           "banned": "あなたは禁止されています",

@@ -2326,6 +2326,7 @@
         "login": {
           "title": "Błąd logowania",
           "TooManyRequests": "Zbyt wiele żądań. Spróbuj ponownie później",
+          "Forbidden": "Wygląda na to, że zabroniono Ci dostępu do tego zasobu",
           "InvalidCredentials": "Hasło nieprawidłowe",
           "InternalServerError": "Usługa logowania jest obecnie niedostępna. Spróbuj ponownie później",
           "banned": "Masz zakaz",

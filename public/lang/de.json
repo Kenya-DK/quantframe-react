@@ -2326,6 +2326,7 @@
         "login": {
           "title": "Anmeldefehler",
           "TooManyRequests": "Zu viele Anfragen, bitte versuchen Sie es später noch einmal",
+          "Forbidden": "Anscheinend wurde Ihnen der Zugriff auf diese Ressource untersagt",
           "InvalidCredentials": "Passwort ungültig",
           "InternalServerError": "Der Anmeldedienst ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut",
           "banned": "Du bist gesperrt",

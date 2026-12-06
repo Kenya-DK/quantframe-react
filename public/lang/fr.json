@@ -2326,6 +2326,7 @@
         "login": {
           "title": "Erreur de connexion",
           "TooManyRequests": "Trop de demandes, veuillez réessayer plus tard",
+          "Forbidden": "On dirait qu'il vous a été interdit d'accéder à cette ressource",
           "InvalidCredentials": "Mot de passe invalide",
           "InternalServerError": "Le service de connexion est actuellement indisponible, veuillez réessayer plus tard",
           "banned": "Vous êtes banni",
