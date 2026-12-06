@@ -8391,7 +8391,7 @@ checksum = "a28ac98ddc8b9274cb41bb4d9d4d5c425b6020c50c46f25559911905610b4a88"
 [[package]]
 name = "wf-market"
 version = "0.1.11"
-source = "git+https://github.com/KibbeWater/wf-market?rev=33f417efe9d51dff1dc9c0ce223395f4958d282d#33f417efe9d51dff1dc9c0ce223395f4958d282d"
+source = "git+https://github.com/KibbeWater/wf-market?rev=9b2b8c9f4916d11b080d92daa642689e51d48e4b#9b2b8c9f4916d11b080d92daa642689e51d48e4b"
 dependencies = [
  "chrono",
  "futures-util",

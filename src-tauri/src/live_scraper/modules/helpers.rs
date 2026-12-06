@@ -29,7 +29,7 @@ use crate::{
     live_scraper::*,
     send_event,
     types::*,
-    utils::{modules::states, ErrorFromExt, OrderListExt, SubTypeExt},
+    utils::{modules::states, ErrorFromExt, SubTypeExt},
     DATABASE,
 };
 
@@ -450,14 +450,9 @@ async fn handler_wfm_error(
         | wf_market::errors::ApiError::NotFound(_)
         | wf_market::errors::ApiError::OrderLimitExceeded(_) => {
             wfm_client.order().my_orders().await.ok();
-            wfm_client
-                .order()
-                .cache_orders_mut()
-                .apply_trade_info()
-                .ok();
             trace(
                 format!("{}:{}", component, action),
-                "Refreshed cached orders due to order limit exceeded",
+                format!("Refreshed cached orders due to {}", e.error_type()),
                 options,
             );
             LogLevel::Warning

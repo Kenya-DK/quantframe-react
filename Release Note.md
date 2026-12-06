@@ -11,6 +11,7 @@
 - 🛠️ Fixed Portuguese (Brazil) not changing any UI text: `public/lang/pt.json` was missing, so selecting the language silently failed (#139). The file is now generated with all 1431 keys, and a new `scripts/validate-lang.mjs` checks every language in the selector against the source key count.
 - 🛠️ Fixed a crash when an offer/auction had already been removed from Warframe Market (e.g. by AlecaFrame) before QuantFrame could delete it (#95). Deleting a stock riven or auction no longer fails when the WFM auction is missing or already gone — the local cache entry is cleaned up and the operation continues.
 - 🛠️ Fixed the Live Scraper getting stuck on "Riven cooldown" when Stock Mode is set to Item (#133). The cooldown message is now retracted when rivens are excluded, counts down in the UI instead of freezing, and is cleared on stop. A stale scraper loop from a rapid stop→start no longer survives alongside the new one.
+- 🛠️ Live Scraper: removed the redundant `apply_trade_info` call in the WFM error handler (now handled by `my_orders` refetch) and made the "Refreshed cached orders" log message include the actual error type. Updated `wf-market` dependency.
 
 ## Refactors
 

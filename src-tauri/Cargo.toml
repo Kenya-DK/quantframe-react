@@ -48,7 +48,7 @@ sha256 = "1.5.0"
 uuid = { version = "1.19.0",features = ["v4"] }
 tract-onnx = "0.21"
 # wf-market = { path = "C:\\Users\\Kenya\\Desktop\\Andet\\Coding\\Warframe Market\\wf-market" }
-wf-market = { git = "https://github.com/KibbeWater/wf-market", rev = "33f417efe9d51dff1dc9c0ce223395f4958d282d" }
+wf-market = { git = "https://github.com/KibbeWater/wf-market", rev = "9b2b8c9f4916d11b080d92daa642689e51d48e4b" }
 
 # Database dependencies
 migration = { path = "./migration" }
