@@ -63,3 +63,4 @@ jobs:
           prerelease: false
           releaseAssetNamePattern: "debug"
           args: ${{ matrix.args }}
+          tauriScript: ${{ matrix.platform == 'ubuntu-22.04' && 'bash scripts/build-linux.sh' || '' }}
